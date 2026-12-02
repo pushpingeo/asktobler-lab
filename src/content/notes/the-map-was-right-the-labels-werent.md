@@ -1,11 +1,13 @@
 ---
 title: The map was right. The labels weren't.
 date: 2026-11-28
-summary: Tobler's first printed map sheet looked right but its coordinates didn't. Checking why turned into a question about how you build geodetic integrity into an AI application.
+summary: >-
+  Tobler's first printed map sheet looked right but its coordinates didn't.
+  Checking why turned into a question about how you build geodetic integrity
+  into an AI application.
 kind: field note
 draft: false
 ---
-
 This morning Tobler drew its first printed map sheet. An A3 heritage map for a battery storage site near Culham, south of Oxford: the site in red, listed buildings, a registered park and garden, a scheduled barrow cemetery 500 metres to the south. Title block, scale bar, north arrow, legend. It looked like the real thing.
 
 Something about the coordinates bothered me, and I couldn't say what. So before giving my own view, I asked Claude to work it out using the same coordinate reference and cartography skills Tobler uses.
@@ -48,10 +50,8 @@ This is the question that interests me most. Geodetic integrity isn't something 
 
 **Every geodetic decision happens in one place.** One module chooses transformations from the EPSG registry. Another chooses the coordinate system a map is shown in, from a small table of national grids. Both record what they did. That's provenance, the same thing we'd insist on for any dataset, applied to positions.
 
-**Skills hold the conventions, and code enforces what must always hold.** Written skills explain the choices: when to ask the person, which grid a country uses, why there are no grid lines. Tests and invariants make the rules that must never break true by construction. "One coordinate system per run" is now one of them.
+**Skills hold the conventions, and code enforces what must be true.** Written skills explain the choices: when to ask the person, which grid a country uses, why there are no grid lines. Tests and invariants make the rules that must never break true by construction. "One coordinate system per run" is now one of them.
 
 **Check against something independent.** Known points published in both systems become unit tests. At run time, a service's own conversion can be compared with ours, and anything far apart gets flagged. That's how this morning's check started, and it should run every time, not only when I happen to be suspicious.
-
-**Say what isn't known.** The Culham site boundary came out of my own georeferencing tool, exported straight to WGS 84 from a plan in British National Grid. The file doesn't say which transformation the tool used. I know it's probably fine. The sheet shouldn't have to take my word for it.
 
 None of this is new to anyone who has managed survey data. Record the operation, check it against an independent source, write down what you don't know. In data management it's called lineage and reconciliation. What's new is having a model in the loop that sounds confident about everything. That makes the discipline matter more, not less.
