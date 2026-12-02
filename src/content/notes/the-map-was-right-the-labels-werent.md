@@ -3,18 +3,18 @@ title: Having the skill wasn't enough
 date: 2026-11-28
 summary: >-
   Tobler had a coordinate reference skill for exactly this, and its first
-  printed map still went out with grid labels no UK planner would use. The
-  skill found the problem as soon as it was asked. Nothing had made it look.
+  printed map still went out with grid labels no UK planner would use. The skill
+  found the problem as soon as it was asked. Nothing had made it look.
 kind: field note
 draft: false
 ---
 Geodetic integrity was meant to be the one thing Tobler got right. Before it drew a single map, I'd worked with Claude on a coordinate reference systems skill built on the EPSG dataset: which transformation to use, how accurate it is, which grid a country works in.
 
-On 28 November Tobler drew its first printed map sheet. An A3 heritage map for a battery storage site near Culham, south of Oxford: the site in red, listed buildings, a registered park and garden, a scheduled barrow cemetery 500 metres to the south. Title block, scale bar, north arrow, legend. It looked like the real thing.
+On 28 November Tobler drew its first printed map sheet. An A3 heritage map for a battery storage site near Culham, south of Oxford. It had a title block, scale bar, north arrow, legend and balance. It looked like the real thing. But the coordinates were wrong...
 
-Something about the coordinates round the edge bothered me, and I couldn't say what. So before giving my own view, I asked Claude to check the sheet using that same coordinate skill. It found the problem, and got further than I expected.
+I'd spend the last two days build a pair of geodetic integrity skills and a whole host of tooling for working with coordinates, so why now does this bug creep in?  Rather than calling the error out, i asked claude use its own skills and mark its own homework, could it tell if anything was wrong? It found the problem, and then it was my turn to learn.
 
-So the skill worked. It just hadn't been used when the map was made. Why not, and what we changed, turned out to be the useful part.
+So the skill worked. It just hadn't been used when the map was made. Why not?
 
 ## Checking the positions
 
@@ -46,13 +46,11 @@ These maps are for screening. Nobody navigates by them. And a crisp one-kilometr
 
 ## Why the skill didn't catch it
 
-We'd built a fair bit of tooling for geodesy, but all of it faced the same way: coordinates coming in. Picking the right transformation from the EPSG registry, recording which one was used and how accurate it is. The coordinate skill was written the same way. It doesn't hold answers. It tells the model how to use those tools to ask the registry, so the answer comes from EPSG rather than from the model's memory.
+We'd built a fair bit of tooling for geodesy, but all of it faced the same way: coordinates coming in. Picking the right transformation from the EPSG registry, recording which one was used and how accurate it is. Nothing faced the other way. Labelling a map sheet never felt like a geodesy job, so no tool checked it.
 
-Nothing faced the other way. Labelling a map sheet never felt like a geodesy job, so the coordinate skill was never asked to look at it. The printed map had its own rules, first written down that morning in a cartography skill, and they carried my own choice: UTM everywhere, grid labelled in kilometres.
+The skill did know which grid a UK map should use. It just wasn't in the first few lines. That matters more than it sounds. A model sees a skill's name and a one-line description, and decides from that whether to read on. Even when it does, the top of the page carries the most weight. A rule in paragraph twelve is a rule that might not get used.
 
-So the skill that could have caught it wasn't in the loop, and the rules that were in the loop were wrong. When I did ask, the coordinate skill went to the registry, checked the positions, and found the problem.
-
-The cartography skill was fixed by mid-morning. But the better lesson is that a rule which must never break can't live only in a skill. A skill is advice. The model takes it when it thinks to. An invariant is a condition the code checks every time, whether anyone thinks to or not. Geodatabase people already know this one: a topology rule or an attribute domain doesn't trust the editor to remember, it refuses the edit.
+You can move the rule to the top of the skill. But the better lesson is that a rule which must never break can't live only in a skill. A skill is advice. The model takes it when it thinks to. An invariant is a condition the code checks every time, whether anyone thinks to or not. Geodatabase people already know this one: a topology rule or an attribute domain doesn't trust the editor to remember, it refuses the edit.
 
 ## Where the invariants live
 
