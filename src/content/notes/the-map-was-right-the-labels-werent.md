@@ -14,7 +14,7 @@ On 28 November Tobler drew its first printed map sheet. An A3 heritage map for a
 
 Something about the coordinates round the edge bothered me, and I couldn't say what. So before giving my own view, I asked Claude to check the sheet using that same coordinate skill. It found the problem, and got further than I expected.
 
-So the skill worked. It just hadn't been used when the map was made. A skill is written know-how that the model reaches for when it judges a task needs it, and nothing in the map-drawing step made that happen. What fixed it was turning the rule into something the code checks on every run, whether or not anyone thinks to ask. In software that's called an invariant, and it's the main thing I took from the morning.
+So the skill worked. It just hadn't been used when the map was made. Why not, and what we changed, turned out to be the useful part.
 
 ## Checking the positions
 
@@ -44,16 +44,32 @@ The early sheets had a full grid and a latitude/longitude graticule drawn across
 
 These maps are for screening. Nobody navigates by them. And a crisp one-kilometre grid over a boundary someone digitised from a planning PDF suggests more accuracy than the sources have. Ticks round the edge are enough to read a position. The sheet says which grid it's in, how the data got there, and that it's a screening map, not a survey or a legal boundary.
 
-## Skills and invariants
+## Why the skill didn't catch it
 
-This is the question that interests me most. Geodetic integrity isn't something you can ask a language model to have. It has to come from how the system is put together. Four things are working so far.
+We'd built a fair bit of tooling for geodesy, but all of it faced the same way: coordinates coming in. Picking the right transformation from the EPSG registry, recording which one was used and how accurate it is. Nothing faced the other way. Labelling a map sheet never felt like a geodesy job, so no tool checked it.
 
-**The model never touches a coordinate.** It sees names, distances and areas. Every number with a datum attached is computed by code.
+The skill did know which grid a UK map should use. It just wasn't in the first few lines. That matters more than it sounds. A model sees a skill's name and a one-line description, and decides from that whether to read on. Even when it does, the top of the page carries the most weight. A rule in paragraph twelve is a rule that might not get used.
 
-**Every geodetic decision happens in one place.** One module chooses transformations from the EPSG registry. Another chooses the coordinate system a map is shown in, from a small table of national grids. Both record what they did. That's provenance, the same thing we'd insist on for any dataset, applied to positions.
+You can move the rule to the top of the skill. But the better lesson is that a rule which must never break can't live only in a skill. A skill is advice. The model takes it when it thinks to. An invariant is a condition the code checks every time, whether anyone thinks to or not. Geodatabase people already know this one: a topology rule or an attribute domain doesn't trust the editor to remember, it refuses the edit.
 
-**Skills hold the conventions, and code enforces what must be true.** Written skills explain the choices: when to ask the person, which grid a country uses, why there are no grid lines. Tests and invariants make the rules that must never break true by construction. "One coordinate system per run" is now one of them.
+## Where the invariants live
 
-**Check against something independent.** Known points published in both systems become unit tests. At run time, a service's own conversion can be compared with ours, and anything far apart gets flagged. That's how the Culham check started, and it should run every time, not only when I happen to be suspicious.
+Geodetic integrity isn't something you can ask a language model to have. It has to come from how the system is put together, and it turns out the rules need to live in more than one place.
+
+**At the input. The model never touches a coordinate.** It sees names, distances and areas. Every number with a datum attached is computed by code.
+
+**At the decision. Every geodetic choice is made once, in one place.** One module chooses transformations from the EPSG registry. Another chooses the coordinate system a map is shown in, from a small table of national grids. Both write what they did into the run record. "One coordinate system per run" is now enforced there.
+
+**At the output. Nothing picks its own.** The report, the map series and the data download all read that one record. This is the half we'd missed.
+
+**Against the outside world.** Known points published in both systems become unit tests. At run time, a service's own conversion can be compared with ours, and anything far apart gets flagged. That's how the Culham check started, and it should run every time, not only when I happen to be suspicious.
+
+**In the skill.** The skill still matters. It explains the choices: when to ask the person, which grid a country uses, why there are no grid lines. It just isn't the thing standing between a bad label and a client.
+
+## Finding them before they bite
+
+The awkward question is how you find these rules before a map goes out wrong. I don't have a full answer. Most of the ones we have came from something breaking, and I suspect that's normal: every incident should leave a new invariant behind, so the same mistake can't happen twice.
+
+A few things seem to help get ahead of it. Industry standards are other people's incidents written down, and geodesy has good ones. A pre-mortem (Gary Klein's idea: imagine the project has failed, then ask why) turns up failures nobody raises in a planning meeting. And stating rules as properties rather than examples, such as "a point transformed there and back lands within a metre", lets tests try thousands of cases you'd never pick by hand.
 
 None of this is new to anyone who has managed survey data. Record the operation, check it against an independent source, write down what you don't know. In data management it's called lineage and reconciliation. What's new is having a model in the loop that sounds confident about everything. That makes the discipline matter more.
