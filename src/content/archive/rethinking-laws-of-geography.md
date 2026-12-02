@@ -1,9 +1,8 @@
 ---
 title: 'Rethinking laws of geography for a world of Transformers and Encodings'
 date: 2025-07-30
-summary: 'If meaning can emerge from statistics rather than rules, what happens to Tobler''s first law?'
-kind: essay
-linkedin: 'https://www.linkedin.com/pulse/rethinking-laws-geography-world-transformers-encodings-rob-dunfey-gkdce'
+source: linkedin
+original: 'https://www.linkedin.com/pulse/rethinking-laws-geography-world-transformers-encodings-rob-dunfey-gkdce'
 ---
 
 Reading around the LGND press release that I shared yesterday, led me to this recently published, sobering video from Geoffrey Hinton.  The 'God father of AI' and a recent Nobel Prize winner, he serves up a masterclass in how to make a difficult topic accessible, it's very much worth watching 🎥

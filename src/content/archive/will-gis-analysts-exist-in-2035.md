@@ -1,9 +1,8 @@
 ---
 title: 'Will "GIS Analysts" still exist in 2035?'
 date: 2025-07-31
-summary: 'The people? Hopefully. The role? Not so sure. A first job in 2001, asked again of today''s AI.'
-kind: essay
-linkedin: 'https://www.linkedin.com/pulse/gis-analysts-still-exist-2035-rob-dunfey-pe8me'
+source: linkedin
+original: 'https://www.linkedin.com/pulse/gis-analysts-still-exist-2035-rob-dunfey-pe8me'
 ---
 
 **The people? Hopefully. The role? I’m not so sure.**

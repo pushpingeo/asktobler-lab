@@ -3,18 +3,18 @@ title: The map was right. The labels weren't.
 date: 2026-11-28
 summary: Tobler's first printed map sheet looked right but its coordinates didn't. Checking why turned into a question about how you build geodetic integrity into an AI application.
 kind: field note
-draft: true
+draft: false
 ---
 
 This morning Tobler drew its first printed map sheet. An A3 heritage map for a battery storage site near Culham, south of Oxford: the site in red, listed buildings, a registered park and garden, a scheduled barrow cemetery 500 metres to the south. Title block, scale bar, north arrow, legend. It looked like the real thing.
 
-Something about the coordinates bothered me. I couldn't say what straight away, so I asked Claude to work it out using the same coordinate reference and cartography skills Tobler uses, before I gave my own view.
+Something about the coordinates bothered me, and I couldn't say what. So before giving my own view, I asked Claude to work it out using the same coordinate reference and cartography skills Tobler uses.
 
 It got further than I expected.
 
 ## First, were the features in the right place?
 
-The first question was whether the features were in the right place, not whether the labels looked odd. Historic England publishes its listed buildings in British National Grid, on the OSGB36 datum, and will hand them back in WGS 84 if you ask. A server doing that conversion has to apply a datum shift. If it doesn't, everything moves about 100 metres. Nothing on the map would look wrong.
+Odd-looking labels are cosmetic. Features in the wrong place are not, so that came first. Historic England publishes its listed buildings in British National Grid, on the OSGB36 datum, and will hand them back in WGS 84 if you ask. A server doing that conversion has to apply a datum shift. If it doesn't, everything moves about 100 metres, and nothing on the map looks wrong.
 
 So Claude took one listed building, Thame Lane Bridge, and compared three positions:
 
@@ -28,7 +28,7 @@ That 115 m figure is a useful test in Great Britain. A difference of a metre or 
 
 ## So what was wrong?
 
-The labels. The sheet was in UTM, and the ticks read things like "5724.5". That's kilometres with a decimal, which is no convention I've ever seen on a map. That's fixable in an afternoon.
+The labels. The sheet was in UTM, and the ticks read things like "5724.5": kilometres with a decimal, a convention I've never seen on a map. Fixable in an afternoon.
 
 The more interesting answer came next. Even with good labels, the sheet's numbers matched nothing a UK consultant uses. Historic England gives that bridge as 452 824, 196 055. Planning applications use British National Grid, and so do Natural England's impact risk zones. UTM had been my own choice, because one rule that works worldwide appealed to me. On a UK planning map it's foreign.
 
@@ -42,7 +42,7 @@ These maps are for screening. Nobody navigates by them. And a crisp one-kilometr
 
 ## How do you build this into an AI application?
 
-This is the question that interests me most. Geodetic integrity isn't something you can ask a language model to have. It has to come from how the system is put together. Five things are working for us so far.
+This is the question that interests me most. Geodetic integrity isn't something you can ask a language model to have. It has to come from how the system is put together. Five things are working so far.
 
 **The model never touches a coordinate.** It sees names, distances and areas. Every number with a datum attached is computed by code.
 
