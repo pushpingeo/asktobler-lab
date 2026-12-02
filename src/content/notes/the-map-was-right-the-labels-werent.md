@@ -46,11 +46,13 @@ These maps are for screening. Nobody navigates by them. And a crisp one-kilometr
 
 ## Why the skill didn't catch it
 
-We'd built a fair bit of tooling for geodesy, but all of it faced the same way: coordinates coming in. Picking the right transformation from the EPSG registry, recording which one was used and how accurate it is. Nothing faced the other way. Labelling a map sheet never felt like a geodesy job, so no tool checked it.
+We'd built a fair bit of tooling for geodesy, but all of it faced the same way: coordinates coming in. Picking the right transformation from the EPSG registry, recording which one was used and how accurate it is. The coordinate skill was written the same way. It doesn't hold answers. It tells the model how to use those tools to ask the registry, so the answer comes from EPSG rather than from the model's memory.
 
-The skill did know which grid a UK map should use. It just wasn't in the first few lines. That matters more than it sounds. A model sees a skill's name and a one-line description, and decides from that whether to read on. Even when it does, the top of the page carries the most weight. A rule in paragraph twelve is a rule that might not get used.
+Nothing faced the other way. Labelling a map sheet never felt like a geodesy job, so the coordinate skill was never asked to look at it. The printed map had its own rules, first written down that morning in a cartography skill, and they carried my own choice: UTM everywhere, grid labelled in kilometres.
 
-You can move the rule to the top of the skill. But the better lesson is that a rule which must never break can't live only in a skill. A skill is advice. The model takes it when it thinks to. An invariant is a condition the code checks every time, whether anyone thinks to or not. Geodatabase people already know this one: a topology rule or an attribute domain doesn't trust the editor to remember, it refuses the edit.
+So the skill that could have caught it wasn't in the loop, and the rules that were in the loop were wrong. When I did ask, the coordinate skill went to the registry, checked the positions, and found the problem.
+
+The cartography skill was fixed by mid-morning. But the better lesson is that a rule which must never break can't live only in a skill. A skill is advice. The model takes it when it thinks to. An invariant is a condition the code checks every time, whether anyone thinks to or not. Geodatabase people already know this one: a topology rule or an attribute domain doesn't trust the editor to remember, it refuses the edit.
 
 ## Where the invariants live
 
