@@ -3,18 +3,24 @@ import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Map from "../../components/Map.astro";
 import EditLink from "../../components/EditLink.astro";
-import { getNotes, formatDate } from "../../lib/notes";
+import { getAllNotes, formatDate } from "../../lib/notes";
 
 export async function getStaticPaths() {
-  const notes = await getNotes();
+  const notes = await getAllNotes();
   return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
 }
 const { note } = Astro.props;
 const { Content } = await render(note);
 const d = note.data;
 ---
-<Base title={d.title} description={d.summary}>
+<Base title={d.draft ? `Draft: ${d.title}` : d.title} description={d.summary} noindex={d.draft}>
   <article class="wrap note">
+    {d.draft && (
+      <p class="draft-banner ui">
+        <strong>Draft.</strong> Not listed anywhere on the site and hidden from search engines.
+        Anyone with this exact address can still read it. Untick “Draft” in the editor to publish.
+      </p>
+    )}
     <header>
       <p class="meta ui"><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>, {d.kind}</p>
       <h1>{d.title}</h1>
@@ -42,5 +48,6 @@ const d = note.data;
   .lead-map :global(svg.map-hero) { max-height: 75vh; width: auto; max-width: 100%; }
   .lead-map figcaption { color: var(--ink-soft); margin-top: 0.6rem; }
   .back { margin-top: 3rem; }
+  .draft-banner { max-width: 44rem; margin-top: 1.5rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--orange); background: var(--tint); border-radius: 6px; color: var(--ink-soft); }
   .origin { max-width: var(--measure); margin-top: 2.5rem; padding: 0.9rem 1.1rem; background: var(--tint); border-radius: 10px; color: var(--ink-soft); }
 </style>

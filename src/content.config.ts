@@ -13,7 +13,7 @@ const notes = defineCollection({
     map: z.string().optional(),
     mapCaption: z.string().optional(),
     // Set for pieces first published on LinkedIn.
-    linkedin: z.string().url().optional(),
+    linkedin: z.union([z.string().url(), z.literal("")]).optional(), // the editor may save an empty field as ""
     // Drafts build in development only.
     draft: z.boolean().default(false),
   }),

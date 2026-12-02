@@ -1,0 +1,121 @@
+# Pages CMS (app.pagescms.org): a browser editor for the lab's writing.
+# It saves the same Markdown files the site already uses, so nothing else changes.
+# Docs: https://pagescms.org/docs/configuration/
+
+media:
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+    categories: [image]
+    rename: safe
+
+content:
+  - name: notes
+    label: Notes
+    type: collection
+    path: src/content/notes
+    filename: "{primary}.md"
+    create:
+      label: New note
+    view:
+      fields: [title, date, kind, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+        description: One or two sentences. Used under the title, in lists, RSS and link previews.
+      - name: kind
+        label: Kind
+        type: select
+        required: true
+        default: field note
+        options:
+          values: [experiment, essay, field note]
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+        description: Ticked, the note has its own page so you can read it as it will look, but it isn't listed anywhere and search engines are told to ignore it. Untick to publish.
+      - name: map
+        label: Lead map
+        type: select
+        description: Optional. A map drawn from open data to sit above the article.
+        options:
+          values:
+            - { value: engines, label: One question, three engines }
+            - { value: north-sea, label: North Sea }
+            - { value: ntr, label: NTR screening }
+            - { value: simops, label: SIMOPS }
+            - { value: atlas, label: Atlas }
+      - name: mapCaption
+        label: Map caption
+        type: string
+      - name: linkedin
+        label: LinkedIn original
+        type: string
+        description: Only for pieces first published on LinkedIn. The full address of the original post.
+      - name: body
+        label: Article
+        type: rich-text
+        options:
+          media: images
+
+  - name: archive
+    label: Archive
+    type: collection
+    path: src/content/archive
+    filename: "{primary}.md"
+    operations:
+      create: false
+    view:
+      fields: [title, date, source]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: source
+        label: Source
+        type: select
+        required: true
+        options:
+          values:
+            - { value: spatial-miscellany, label: The Spatial Miscellany }
+            - { value: linkedin, label: LinkedIn }
+      - name: original
+        label: Original
+        type: string
+        required: true
+      - name: body
+        label: Article
+        type: rich-text
+        options:
+          media: images

@@ -4,20 +4,25 @@ Rob Dunfey's open lab: small, working experiments in what happens when AI become
 
 ## Writing a note
 
-1. Add a markdown file to `src/content/notes/`, e.g. `my-note.md`. The file name becomes the address (`/notes/my-note`).
-2. Front matter:
-   ```yaml
-   ---
-   title: One question, three engines
-   date: 2026-11-22
-   summary: One or two sentences for lists, RSS and link previews.
-   kind: experiment        # experiment, essay or field note
-   map: engines            # optional: a map from src/maps to lead the piece
-   mapCaption: Optional caption under the map.
-   draft: false            # true = only shows when running locally
-   ---
-   ```
-3. Open a pull request. Cloudflare builds a preview link for it. Check it on your phone, then merge to publish.
+Write in the browser with [Pages CMS](https://app.pagescms.org) (sign in with GitHub, open `asktobler-lab`). Choose **Notes → New note**, fill in the fields and write the article in the editor. Links and pictures work as they would on LinkedIn. **Save** commits the change and Cloudflare rebuilds the site in about a minute.
+
+New notes start as drafts. A draft has its own page at `/notes/<name>` so you can read it exactly as it will look, on any device, but it isn't in any list or the RSS feed and search engines are told to ignore it. Anyone with the exact address can still open it. Untick **Draft** and save to publish.
+
+The editor's setup lives in `.pages.yml`. Pictures go to `public/images/`.
+
+If you'd rather edit the Markdown directly, notes are files in `src/content/notes/` with front matter like this:
+
+```yaml
+---
+title: One question, three engines
+date: 2026-11-22
+summary: One or two sentences for lists, RSS and link previews.
+kind: experiment        # experiment, essay or field note
+map: engines            # optional: a map from src/maps to lead the piece
+mapCaption: Optional caption under the map.
+draft: false            # true = unlisted preview page, not in lists or RSS
+---
+```
 
 ## Projects
 
@@ -50,7 +55,5 @@ Every pull request then gets its own preview URL.
 
 ## Editing an article in the browser
 
-1. Open the live site once with `?edit=1` on the end of any address (e.g. `https://asktobler.ai/notes/why-a-lab/?edit=1`). That browser now shows an **Edit this page on GitHub** link under each note and archive post. Nobody else sees it. Use `?edit=0` to hide it again.
-2. The link opens the article's Markdown file in GitHub's editor. Change the text, click **Commit changes**, and Cloudflare rebuilds the site in about a minute.
-
-**Images.** Either drag a picture straight into the GitHub editor (GitHub hosts it and inserts the Markdown for you), or, to keep images in the repo, upload them to `public/images/` with *Add file → Upload files* and write `![What the picture shows](/images/my-picture.jpg)` in the article. The text in square brackets is the alt text for screen readers.
+1. Open the live site once with `?edit=1` on the end of any address (e.g. `https://asktobler.ai/notes/why-a-lab/?edit=1`). That browser now shows an **Edit this page** link under each note and archive post. Nobody else sees it. Use `?edit=0` to hide it again.
+2. The link opens the article in Pages CMS. Change it, click **Save**, and Cloudflare rebuilds the site in about a minute.

@@ -1,14 +1,19 @@
 ---
-// "Edit this page" link that opens the article's Markdown file in GitHub's editor.
+// "Edit this page" link that opens the article in Pages CMS, the browser editor.
 // Hidden for everyone by default. Visit any page with ?edit=1 once to switch it on
 // in that browser (it's remembered), and ?edit=0 to switch it off again.
 const { file } = Astro.props as { file?: string };
-const repo = "https://github.com/pushpingeo/asktobler-lab";
-const href = file ? `${repo}/edit/main/${file.replace(/^\.\//, "")}` : undefined;
+const path = file?.replace(/^\.\//, "");
+// Pages CMS collection names from .pages.yml, keyed by content folder.
+const collection = path?.startsWith("src/content/notes/") ? "notes"
+  : path?.startsWith("src/content/archive/") ? "archive" : undefined;
+const href = path && collection
+  ? `https://app.pagescms.org/github/pushpingeo/asktobler-lab/main/collection/${collection}/entry/${path.split("/").map(encodeURIComponent).join("/")}`
+  : undefined;
 ---
 {href && (
   <p class="edit-link ui" hidden>
-    <a href={href} target="_blank" rel="noopener">Edit this page on GitHub</a>
+    <a href={href} target="_blank" rel="noopener">Edit this page</a>
   </p>
 )}
 <script is:inline>
