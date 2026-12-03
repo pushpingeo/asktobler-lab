@@ -40,6 +40,6 @@ It turns out they need to live in more than one place.
 
 ## Finding them before they bite
 
-I don't have a full answer to how you find these rules before something goes wrong. Most of ours came from something breaking, and every incident should leave a new invariant behind. Industry standards help, because they're other people's incidents written down, and geodesy has good ones. So does a pre-mortem (Gary Klein's idea: imagine it has failed, then ask why).
+I don't have a good answer to how you find these rules before something goes wrong. Most of ours were added after something broke. Published guidance helps, such as IOGP's geodesy guidance notes, because a lot of what's in them was learnt the hard way by someone else. A pre-mortem might help too: Gary Klein's idea of imagining the project has already failed and asking why.
 
-None of this is new to anyone who has managed survey data or built software. Record the operation, check it against an independent source, write down what you don't know. In data management it's called lineage and reconciliation. What's new is a model in the loop that sounds confident about everything. That makes the discipline matter more.
+None of this will be new to anyone who has managed survey data or built software. Recording how a coordinate was produced, and checking it against something independent, is ordinary practice. The difference here is a model in the loop that can sound sure of itself when it's wrong, so the checks can't be optional.
