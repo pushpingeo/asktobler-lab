@@ -26,7 +26,7 @@ That same night OpenStreetMap became a source too, and on 29 November we switche
 
 The fixes were small. A stock name now never counts as a match, a feature off the check's list is linked back through its dataset, and everything is stored to the metre. The replay gate re-ran the evaluation sites before the change went live, because a fix like this changes counts on other sites too.
 
-[Rob: add the gate's headline once it's in?]
+On the eight sites we evaluate against, nothing that matters was lost: every must-have fact we have a check for was still found. But 13 counts changed. A solar park site in Nottinghamshire went from 4 water bodies within reach to 43, 42 of them unnamed. Whitelee went from 340 wind turbines to 1,395. I checked the water bodies again from the source to make sure we hadn't swung the other way and counted ponds mapped twice. We hadn't.
 
 ## Why it was invisible
 
@@ -46,6 +46,6 @@ I don't think the answer is to slow down. I think it's knowing where these decis
 
 ## The limits
 
-This was one site and a 20 m difference. A wrong count of ponds near a screening site wouldn't have changed a decision here. Unnamed features are common, though, so the same rule will have quietly undercounted on other runs. The gate shows how many.
+This was one site and a 20 m difference. A wrong count of ponds near a screening site wouldn't have changed a decision here. But the counts on other sites were out by a factor of ten in places, and an undercount like that is the kind a consultant would quote without a second look. I couldn't re-check the turbine counts for doubles, because the turbines come from a live service I can't reach from here.
 
 [Rob: anything you want to add from your own data management days? This is where a real example would land well.]
