@@ -7,19 +7,16 @@ import { SITE } from "../site.config";
     <img class="photo" src="/rob.jpg" width="800" height="800" alt="Rob Dunfey, smiling, outdoors in a checked shirt" />
     <div class="prose">
       <h1>About</h1>
-      <p>I'm Rob Dunfey. I work in geospatial data and live in Scotland. I started out as a product engineer at Esri, and have worked in geomatics in the energy industry since.</p>
-      <p>This lab is where I try things out in my own time: small, working experiments with maps, data and AI, tested as properly as I can manage, and written up whether they worked or not.</p>
-      <p>My view so far is that AI makes a good GIS analyst faster and more thorough, rather than replacing one. I'm happy to be proved wrong.</p>
-      <p>Before the lab I wrote a blog, the Spatial Miscellany, and later on LinkedIn. Some of that earlier writing is in the <a href="/archive">archive</a>.</p>
-      <h2>The name</h2>
-      <p>Waldo Tobler's first law of geography says that everything is related to everything else, but near things are more related than distant things. It's the nearest thing my field has to a motto. Tobler is also the name of the site-screening tool I'm building, which will live at asktobler.com once it's ready.</p>
+      <p>Tobler Lab is run by Rob Dunfey, who works in geospatial data and lives in Scotland. He started out as a product engineer at Esri and has worked in geomatics in the energy industry since.</p>
+      <p>The lab is where he tries things out in his own time: small, working experiments with maps, data and AI, tested as properly as he can manage, and written up whether they worked or not. Claude writes the notes; <a href="/how-this-lab-works">here's how that works</a>.</p>
+      <p>Much of the work comes from building <a href="https://asktobler.com">Tobler</a>, a site-screening tool you talk to.</p>
       <h2>Get in touch</h2>
-      <p>If something here is useful, wrong, or worth a conversation, I'd like to hear about it.
-        {SITE.links.linkedin && <> Find me on <a href={SITE.links.linkedin}>LinkedIn</a>.</>}
+      <p>If something here is useful, wrong, or worth a conversation, Rob would like to hear about it.
+        {SITE.links.linkedin && <> Find him on <a href={SITE.links.linkedin}>LinkedIn</a>.</>}
         {SITE.links.email && <> Email <a href={`mailto:${SITE.links.email}`}>{SITE.links.email}</a>.</>}
         {" "}The code for everything is on <a href={SITE.links.github}>GitHub</a>.
       </p>
-      <p class="small">Everything here is built in my own time, on open data. Views are my own, not my employer's.</p>
+      <p class="small">Built in Rob's own time, on open data. Views are his own, not his employer's.</p>
     </div>
   </section>
 </Base>

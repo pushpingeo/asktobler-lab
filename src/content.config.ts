@@ -16,18 +16,11 @@ const notes = defineCollection({
     linkedin: z.union([z.string().url(), z.literal("")]).optional(), // the editor may save an empty field as ""
     // Drafts build in development only.
     draft: z.boolean().default(false),
+    // Where the facts in this note can be checked: repo files, run outputs, pages.
+    // Each entry is a URL or "owner/repo/path" (optionally "#Heading" for one section).
+    // The fabrication check reads these; it warns, it never blocks.
+    evidence: z.array(z.string()).default([]),
   }),
 });
 
-// Earlier writing, kept as written: the Spatial Miscellany blog (2007-2010) and LinkedIn articles.
-const archive = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/archive" }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    source: z.enum(["spatial-miscellany", "linkedin"]),
-    original: z.string().url(), // the original post (an Internet Archive copy for the blog)
-  }),
-});
-
-export const collections = { notes, archive };
+export const collections = { notes };

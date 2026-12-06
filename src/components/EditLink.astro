@@ -5,8 +5,7 @@
 const { file } = Astro.props as { file?: string };
 const path = file?.replace(/^\.\//, "");
 // Pages CMS collection names from .pages.yml, keyed by content folder.
-const collection = path?.startsWith("src/content/notes/") ? "notes"
-  : path?.startsWith("src/content/archive/") ? "archive" : undefined;
+const collection = path?.startsWith("src/content/notes/") ? "notes" : undefined;
 const href = path && collection
   ? `https://app.pagescms.org/github/pushpingeo/asktobler-lab/main/collection/${collection}/entry/${path.split("/").map(encodeURIComponent).join("/")}`
   : undefined;

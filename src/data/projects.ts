@@ -52,9 +52,13 @@ export const projects: Project[] = [
     title: "Does a skill make an AI agent better?",
     point: "A written method halved the risks an AI missed when screening sites, but not how you'd expect.",
     body:
-      "Claude screened 45 real IFC projects for land, biodiversity, Indigenous Peoples and heritage risks, with and without a site-screening skill. On sites held back until the end, the skill cut missed risks from 13 to 6 out of 76. My first version of the skill made things worse.",
-    status: "Write-up coming",
+      "Claude screened 45 real IFC projects for land, biodiversity, Indigenous Peoples and heritage risks, with and without a site-screening skill. On sites held back until the end, the skill cut missed risks from 13 to 6 out of 76. The first version of the skill made things worse.",
+    status: "Live",
     map: "ntr",
-    links: [],
+    links: [
+      { label: "Results", href: "/ntr-lab/lab-results.html" },
+      { label: "Try it", href: "/ntr-lab/lab.html" },
+    ],
+    note: "my-first-screening-skill-made-the-model-worse",
   },
 ];

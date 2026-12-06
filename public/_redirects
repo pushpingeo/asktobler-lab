@@ -1,2 +1,5 @@
-/notes/rethinking-laws-of-geography /archive/rethinking-laws-of-geography 301
-/notes/will-gis-analysts-exist-in-2035 /archive/will-gis-analysts-exist-in-2035 301
+/archive /notes 301
+/archive/* /notes 301
+/notes/rethinking-laws-of-geography /notes 301
+/notes/will-gis-analysts-exist-in-2035 /notes 301
+/notes/why-a-lab /how-this-lab-works 301

@@ -71,49 +71,11 @@ content:
         label: LinkedIn original
         type: string
         description: Only for pieces first published on LinkedIn. The full address of the original post.
-      - name: body
-        label: Article
-        type: rich-text
-        options:
-          media: images
-
-  - name: archive
-    label: Archive
-    type: collection
-    path: src/content/archive
-    filename: "{primary}.md"
-    operations:
-      create: false
-    view:
-      fields: [title, date, source]
-      primary: title
-      sort: [date, title]
-      default:
-        sort: date
-        order: desc
-    fields:
-      - name: title
-        label: Title
+      - name: evidence
+        label: Evidence
         type: string
-        required: true
-      - name: date
-        label: Date
-        type: date
-        required: true
-        options:
-          format: yyyy-MM-dd
-      - name: source
-        label: Source
-        type: select
-        required: true
-        options:
-          values:
-            - { value: spatial-miscellany, label: The Spatial Miscellany }
-            - { value: linkedin, label: LinkedIn }
-      - name: original
-        label: Original
-        type: string
-        required: true
+        list: true
+        description: Where the facts can be checked. A URL, or owner/repo/path, optionally with #Heading for one section. The fabrication check reads these.
       - name: body
         label: Article
         type: rich-text
