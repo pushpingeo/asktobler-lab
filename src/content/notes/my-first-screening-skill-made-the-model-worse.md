@@ -7,6 +7,7 @@ map: ntr
 draft: true
 evidence:
   - https://pmc.ncbi.nlm.nih.gov/articles/PMC4040549/
+  - https://www.clarku.edu/news/?p=16491
   - /ntr-lab/lab-writeup.md
   - /ntr-lab/skills/ntr-screening-ifc/SKILL.md
   - /ntr-lab/README.md
