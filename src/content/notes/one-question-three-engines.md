@@ -1,15 +1,18 @@
 ---
 title: One question, three engines
 date: 2026-11-22
-summary: Ask a spatial question once and three different engines answer it. Mostly they agree, and the places they don't are the interesting part.
+summary: Ask a spatial question once and three different engines answer it. When AI writes the analysis, the software underneath becomes a choice rather than a commitment.
 kind: experiment
 map: engines
 mapCaption: Central North Sea fields and pipelines. The demo's Compare view draws each engine's answer as a ring, one inside the other.
 evidence:
   - pushpingeo/north-sea-geo-demo/README.md
+  - pushpingeo/north-sea-geo-demo/js/app.js
 ---
 
-In GIS, the software has usually come first. You pick a platform, learn its tools, and the platform shapes how you think about the problem. This experiment asked a simple question: if you ask in plain English and AI writes the analysis, does the engine underneath still matter?
+In GIS, the software has usually come first. An organisation picks a platform, its people learn the tools, and years of scripts, models and habits build up around it. Changing vendor means redoing much of that work, which is why few organisations do it.
+
+This experiment asked what happens to that if AI writes the analysis instead. If you ask a question in plain English and get working code back, does it still matter which engine runs it?
 
 ## The experiment
 
@@ -17,39 +20,35 @@ In GIS, the software has usually come first. You pick a platform, learn its tool
 
 You type a question, such as *Which offshore wind sites have legacy oil and gas wells inside them?* Then:
 
-1. Claude writes a precise **spec**: which layers, which filters, what "near" means in metres, what to return.
-2. Claude implements that spec three times, in **Turf.js**, **DuckDB** and **GeoPandas**. All three run in your browser.
+1. Claude writes a short **spec** in plain English: which layers, which filters, what "near" means in metres, what to return.
+2. Claude writes code for that spec three times, for three quite different engines: **Turf.js**, a JavaScript library; **DuckDB**, a database you query in SQL; and **GeoPandas**, the Python tool many analysts use. All three run in your browser.
 3. A **Compare** view puts the three answers on the map and lists anywhere they disagree.
 
-With Haiku doing the work, a question costs around a penny.
-
-## Why the spec matters
-
-Without a spec, "near" might be 10 km for one engine and 20 km for another, and you'd be comparing interpretations rather than engines. With the spec, any difference left over comes from the engines themselves. It also makes the answer easier to trust, because you can read the spec and decide whether it's what you meant before looking at any results.
+With Claude's smallest model doing the work, a question costs around a penny.
 
 ## What happened
 
-Mostly, the three engines agree: same features, same counts.
+On the five example questions, the three engines gave the same answers: the same features, the same counts. Where numbers differed, it was by small margins, and the reasons came down to how each engine had been set up to measure. That's a choice with trade-offs, such as speed against precision, and it's the same choice any GIS team already makes. The difference here is that it's out in the open, side by side, rather than buried in whichever product you happen to own.
 
-When they don't, it's for real reasons. Ask who operates the most licensed acreage, and Turf puts Serica at 2,887 km², DuckDB at 2,901 and GeoPandas at 2,903. Turf measures on the sphere; the other two measure on the British National Grid. Half a percent apart, and each one right on its own terms.
+## Why it matters
 
-Distance thresholds are where it gets fiddly. The Pierce field sits right on a 20 km line from a wind site, just east of 2°E. With one datum transformation it's 19,869 m away. With another it's 20,000 m. In or out depends on a choice most people never know they made.
+The useful thing to keep is the spec, not the code. The spec says what the analysis is; the code is just one way of carrying it out, and Claude can write that again for whichever engine you point it at. Adding a fourth engine to the demo is one file and a couple of lines.
 
-That isn't a reason to distrust the tools. It's a reason to see the method, which is what you get when AI writes the code and shows its working.
+That changes the conversation with vendors. If the analysis can move, you can pick the engine for what it's good at: speed, cost, the size of the job, or where your data already lives. You don't have to pick it because it's the one your team learnt ten years ago, or because moving would mean rewriting everything. The platform becomes a supplier rather than a commitment.
 
-## So does the engine matter?
+## The limits
 
-Less than it used to. Once AI is the interface, the engine becomes a choice rather than a lock-in. You pick it for speed, cost, scale or where your data already sits, not because it's the one your team learnt ten years ago.
-
-It still matters at the edges: projections, datums, how area is measured. The difference is that those edges are now visible, side by side, instead of buried in whichever tool you happened to use.
-
-## For the engineers
-
-- **Spec first, then implement.** Splitting "decide what to compute" from "write the code" makes the outputs comparable, and gives a person something short to approve. The same pattern turns up in agent design as plan-then-act.
-- **Keep the key off the page.** A small Cloudflare Worker holds the API key, pins the model and caps the length of each answer. Visitors can paste their own key instead.
+This was five questions on modest open data, with three open-source engines. It wasn't tested against the big commercial GIS platforms, and a real migration involves more than code: data stores, permissions, support, and people's skills. AI-written code still needs checking, which is why the demo shows its spec and its code. And the engines still differ at the edges, so someone has to know which method a job needs.
 
 [Try it](https://pushpingeo.github.io/north-sea-geo-demo/), or read [the code](https://github.com/pushpingeo/north-sea-geo-demo). There are five example questions if you'd rather not type.
 
-## Worth knowing: context engineering
+## For the engineers
 
-A model only knows what's in its context: the instructions, the conversation and whatever tools hand back. Much of the quality of an AI system comes from deciding what goes in and how it's described. GIS people already know the instinct from metadata: a layer summary that hides the awkward cases leads to bad analysis downstream, whether the analyst is a person or a model. Anthropic's engineering blog has a good piece on effective context engineering for agents.
+- **Spec first, then implement.** One Claude call with no tools writes the spec. Each engine then runs its own conversation with a single tool, `run_analysis(code)`. Separating "what to compute" from "how" is what makes the three answers comparable, and it gives a person something short to approve before any code runs.
+- **The spec step is told to stay neutral.** Its prompt says not to name a projection, library or measuring method. Each engine's own system prompt says how that engine likes to work, so any defaults live there, in one place per engine.
+- **One output shape.** Every engine returns features for the map, a table or a single value, so Compare can match results without knowing which engine made them.
+- **Keep the key off the page.** A small Cloudflare Worker holds the API key, pins the model and caps the length of each answer. Visitors can paste their own key instead.
+
+## Worth knowing: the spec as the contract
+
+In software, an interface is a promise about what goes in and what comes out, separate from how the work is done. Here the plain-English spec plays that role, and each engine is one way of keeping the promise. GIS people know the idea from open standards: a Web Map Service request works against any server that follows the standard, so you can change the server without changing every map that uses it. To try it, write a spec for a question you answer often at work, ask a model to implement it in two tools you know, and compare the results.
