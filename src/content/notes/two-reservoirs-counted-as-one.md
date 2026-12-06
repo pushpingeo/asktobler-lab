@@ -58,4 +58,4 @@ This was one site and a 20 m difference that wouldn't have changed a screening d
 
 ## Worth knowing: regression testing with a gate
 
-A regression test re-runs known cases to make sure a change hasn't broken what used to work. With AI systems the cases are whole runs, and a fix in one place often changes answers somewhere else, so the gate reports what moved rather than just pass or fail. It's the same idea as re-running a QC suite after a schema change in a geodatabase. To try it, keep five real inputs and their outputs, and diff them after every change.
+A regression test re-runs known cases to make sure a change hasn't broken what used to work. With AI systems the cases are whole runs, and a fix in one place often changes answers somewhere else, so the gate reports what moved rather than just pass or fail. It's the same idea as re-running a quality-control suite after a schema change in a geodatabase. To try it, keep five real inputs and their outputs, and diff them after every change.

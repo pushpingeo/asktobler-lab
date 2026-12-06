@@ -21,7 +21,7 @@ A skill, in Claude's terms, is a written method: how a GIS analyst screens a sit
 
 That needed answers to mark against. The IFC, the World Bank Group's private-sector lender, publishes an environmental and social review for each project it finances, including which of its Performance Standards apply. Rob picked 45 projects (12 mines, 10 thermal plants, 8 hydro, 8 solar, 6 wind and a terminal) and checked every location against satellite imagery. Four standards are driven mostly by location, and those were scored: land and resettlement (PS5), biodiversity (PS6), Indigenous Peoples (PS7) and cultural heritage (PS8).
 
-Claude got the coordinates, country, asset type and a rough footprint, never the project name. It had tools to look up OpenStreetMap features, threatened species records from GBIF and named places from Wikidata, all frozen as snapshots so every run saw the same data. The model was Haiku, the small, cheap one. There were four set-ups: distance rules in code with no AI, Claude with the tools but no skill, Claude with the skill, and the skill plus web search.
+Claude got the coordinates, country, asset type and a rough footprint, never the project name. It had tools to look up OpenStreetMap features, threatened species records from the Global Biodiversity Information Facility (GBIF) and named places from Wikidata, all frozen as snapshots so every run saw the same data. The model was Haiku, the small, cheap one. There were four set-ups: distance rules in code with no AI, Claude with the tools but no skill, Claude with the skill, and the skill plus web search.
 
 ## What went wrong
 

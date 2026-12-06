@@ -13,7 +13,7 @@ In GIS, the software has usually come first. You pick a platform, learn its tool
 
 ## The experiment
 
-[One question, three engines](https://pushpingeo.github.io/north-sea-geo-demo/) is a map of UK North Sea data: wells, fields, platforms, pipelines, licences and offshore wind sites, all open data from the NSTA and the Crown Estate.
+[One question, three engines](https://pushpingeo.github.io/north-sea-geo-demo/) is a map of UK North Sea data: wells, fields, platforms, pipelines, licences and offshore wind sites, all open data from the North Sea Transition Authority and the Crown Estate.
 
 You type a question, such as *Which offshore wind sites have legacy oil and gas wells inside them?* Then:
 

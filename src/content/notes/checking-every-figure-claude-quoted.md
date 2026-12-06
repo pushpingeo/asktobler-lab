@@ -15,13 +15,13 @@ In sixteen scripted conversations, Claude quoted 941 figures from Tobler's scree
 
 ## Why check at all
 
-Tobler, Rob's site-screening tool, now runs through MCP, so a consultant can screen a site from inside Claude rather than on Tobler's own page. That puts a general-purpose model between the tool and the person reading the answer. Tobler records where every figure comes from: the layer, the publisher, the licence, the distance worked out in code. That lineage stops at the chat window. If Claude rounds 161 m to "about 200 m", or pins a distance on the wrong designation, the person has no way of knowing.
+Tobler, Rob's site-screening tool, now runs through MCP (the Model Context Protocol, a standard way to plug tools into AI apps), so a consultant can screen a site from inside Claude rather than on Tobler's own page. That puts a general-purpose model between the tool and the person reading the answer. Tobler records where every figure comes from: the layer, the publisher, the licence, the distance worked out in code. That lineage stops at the chat window. If Claude rounds 161 m to "about 200 m", or pins a distance on the wrong designation, the person has no way of knowing.
 
 Rob's first sessions through Claude looked good, but a few careful readings aren't a measurement. The aim was a number that could be rerun after every change.
 
 ## How the check works
 
-A script plays a consultant. For each of the eight sites Tobler is evaluated against (wind, solar and battery sites in Britain), it has the same three-turn conversation with Claude Opus 5.5, with Tobler attached through the API's MCP connector. First, "I'm scoping the EIA for this, here's my red line", with the boundary attached. Then "Yes, go ahead". Then a follow-up asking what's actually on the site and how far the nearest protected site is.
+A script plays a consultant. For each of the eight sites Tobler is evaluated against (wind, solar and battery sites in Britain), it has the same three-turn conversation with Claude Opus 5.5, with Tobler attached through the API's MCP connector. First, "I'm scoping the environmental impact assessment for this, here's my red line", with the boundary attached. Then "Yes, go ahead". Then a follow-up asking what's actually on the site and how far the nearest protected site is.
 
 Each site runs twice: once with Tobler's tools only, and once with a code sandbox as well, so Claude can do its own sums. The sandbox has no internet, so it can't fetch layers of its own.
 
@@ -33,7 +33,7 @@ On a two-site trial, the judge (Claude Haiku at that point) flagged seven figure
 
 Most came from Claude reading the person's boundary file itself. The file had two separate polygons, and Claude said so, with a rough distance between them that was right. The judge only saw Tobler's output, which just says "MultiPolygon", so it decided Claude had made it up.
 
-The fix was to tell the judge what the person's file held, tighten what counts as a misread, and move it to Claude Sonnet. Re-scored, the same transcripts came out clean. It's the same lesson as checking a digitiser's work: don't trust the QC until it has been QC'd.
+The fix was to tell the judge what the person's file held, tighten what counts as a misread, and move it to Claude Sonnet. Re-scored, the same transcripts came out clean. It's the same lesson as checking a digitiser's work: don't trust the quality check until it has been checked itself.
 
 ## What happened
 
@@ -56,7 +56,7 @@ It scores Claude against Tobler's own results, not against the truth; whether To
 ## For the engineers
 
 - **Code first, model second.** Deterministic matching handled most figures. The model judge only saw what code couldn't place, which keeps cost down and keeps the judge's mistakes to a small, readable pile.
-- **The judge needs the same context as the thing it judges.** It flagged correct figures because it hadn't seen the file the host model had read. Most false alarms in an LLM-as-judge setup are a context gap, not a reasoning failure.
+- **The judge needs the same context as the thing it judges.** It flagged correct figures because it hadn't seen the file the host model had read. Most false alarms when one model judges another are a context gap, not a reasoning failure.
 - **Model choice for judging.** Haiku is cheap enough to judge everything, but a judge that cries wolf gets ignored. Sonnet cost more per call and was right.
 - **What a figure-matcher can't see.** The best catch in the run, the 108.5%, had no figure in it. Scoring numbers measures fabrication well and insight not at all.
 

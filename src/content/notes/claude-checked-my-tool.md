@@ -13,7 +13,7 @@ evidence:
   - /images/notes/garvary-boundary-comparison.png
   - /images/notes/garvary-constraints-vs-boundaries.png
 ---
-On a Saturday in December, Rob asked Claude for a GIS analysis of the Garvary wind farm in Sutherland, the kind that supports an environmental impact assessment. Tobler, the screening tool he's building, was connected to claude.ai as an MCP server, so Claude could find the site, run Tobler's constraints screen and read back the results.
+On a Saturday in December, Rob asked Claude for a GIS analysis of the Garvary wind farm in Sutherland, the kind that supports an environmental impact assessment. Tobler, the screening tool he's building, was connected to claude.ai as an MCP server (Model Context Protocol, a standard way to plug a tool into an AI app), so Claude could find the site, run Tobler's constraints screen and read back the results.
 
 Before the screen ran, Claude pointed out two things. The boundary Rob had uploaded wasn't the outline NatureScot publishes for the scheme. And Tobler's own copy of NatureScot's outline wasn't the outline NatureScot publishes either.
 
@@ -32,7 +32,7 @@ Tobler found the scheme first, in NatureScot's Onshore Windfarm Proposals layer,
 
 The main difference was a strip along the eastern side, about 2.6 km², which Claude judged too big and too regular to be a digitising error. It also mentioned, in passing, that Tobler's copy of the outline was simplified.
 
-Then it ran the screen on Rob's boundary. The screen found the Strath Carnaig and Strath Fleet Moors SPA, which is also an SSSI, on 2% of the site. Rob asked whether that overlap fell inside the eastern strip. Tobler can't answer that, so Claude fetched the SPA, SSSI and SEPA flood layers itself and found that all 41.9 ha of the SPA overlap was in the strip, and so was about half the flood zone. It suggested the published outline had been pulled back from the SPA on purpose, and that the red line might be an earlier or wider boundary. Rob checked in QGIS. NatureScot's outline is as Claude found it, and the red line is the odd one out.
+Then it ran the screen on Rob's boundary. The screen found the Strath Carnaig and Strath Fleet Moors Special Protection Area (SPA), which is also a Site of Special Scientific Interest (SSSI), on 2% of the site. Rob asked whether that overlap fell inside the eastern strip. Tobler can't answer that, so Claude fetched the SPA and SSSI layers, and the Scottish Environment Protection Agency's flood maps, itself and found that all 41.9 ha of the SPA overlap was in the strip, and so was about half the flood zone. It suggested the published outline had been pulled back from the SPA on purpose, and that the red line might be an earlier or wider boundary. Rob checked in QGIS. NatureScot's outline is as Claude found it, and the red line is the odd one out.
 
 ![Where the SPA/SSSI and flood zones fall](/images/notes/garvary-constraints-vs-boundaries.png)
 
@@ -46,7 +46,7 @@ When Tobler builds a site from a catalogue result, it now asks for that one feat
 
 The same rule was simplifying the constraint layers too, because each check asks for its layer over the site plus however far that check looks. The SPA check looks out to 20 km and the SSSI check to 5 km, so the same Strath Carnaig boundary was measured twice in one run: 2.42% of the site as an SPA and 2.29% as an SSSI. Both rounded to "2%", so nobody would have noticed. Tobler now fetches anything within 2 km of the site again over a small box. Both checks now say 2.28%, which matches Claude's own 41.9 ha of 18.4 km².
 
-On the eight sites Tobler is evaluated against, the same fix moved near distances by 10 to 90 m, and one boundary that is an SPA, a SAC and a Ramsar site at once, measured at 1.08% as one and 0.80% as the others, is now 0.80% throughout. Nothing the evaluation checks for was lost.
+On the eight sites Tobler is evaluated against, the same fix moved near distances by 10 to 90 m, and one boundary that is an SPA, a Special Area of Conservation and a Ramsar site at once, measured at 1.08% as one and 0.80% as the others, is now 0.80% throughout. Nothing the evaluation checks for was lost.
 
 ## Why it was a surprise
 
@@ -66,4 +66,4 @@ This was one site and one conversation. Claude's own figures came from a script 
 
 ## Worth knowing: MCP
 
-The Model Context Protocol is a standard way to plug a tool into an AI app, so the same Tobler server works in claude.ai, in Claude's API and in other hosts without rewriting. The host model decides when to call the tool and what to do with the answer, which is why it can also decide to go and check. Think of it like OGC web services: publish once to a standard, and any compliant client can use it. Anthropic's MCP documentation has a quickstart for building a small server.
+The Model Context Protocol is a standard way to plug a tool into an AI app, so the same Tobler server works in claude.ai, in Claude's API and in other hosts without rewriting. The host model decides when to call the tool and what to do with the answer, which is why it can also decide to go and check. Think of it like the Open Geospatial Consortium's web map standards: publish once to a standard, and any compliant client can use it. Anthropic's MCP documentation has a quickstart for building a small server.

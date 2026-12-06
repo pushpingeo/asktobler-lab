@@ -19,11 +19,11 @@ The week before had gone on a pair of geodetic integrity skills and a lot of too
 
 ## What was wrong
 
-The sheet was in UTM, with ticks reading "5724.5": kilometres with a decimal, rather than metres. A simple mistake, and not a convention found on real maps.
+The sheet was in Universal Transverse Mercator (UTM), with ticks reading "5724.5": kilometres with a decimal, rather than metres. A simple mistake, and not a convention found on real maps.
 
 ## Why the skill didn't catch it
 
-All the geodesy tooling faced one way: coordinates coming in. Choosing the right transformation from the EPSG registry, and recording which one and how accurate it is. The coordinate skill was written the same way. It doesn't hold answers; it tells the model how to query the registry, so the answer comes from EPSG rather than from the model's memory.
+All the geodesy tooling faced one way: coordinates coming in. Choosing the right transformation from the EPSG registry (the industry's standard list of coordinate systems and transformations), and recording which one and how accurate it is. The coordinate skill was written the same way. It doesn't hold answers; it tells the model how to query the registry, so the answer comes from EPSG rather than from the model's memory.
 
 Nothing faced the other way. A model decides which skill to read from its name and a short description, and the coordinate skill's description was all about coordinates coming in. Labelling a map didn't match, so the skill was never loaded. The printed map had its own rules in a cartography skill, and an early draft of those said UTM labelled in kilometres. The skill that could have caught it wasn't in the loop, and the rules that were in the loop were wrong.
 
@@ -43,7 +43,7 @@ Two smaller rules came out of the same review. Whole metres without separators p
 
 ## Finding them before they bite
 
-There's no complete answer to finding these rules before something goes wrong. Most of Tobler's came from something breaking, and every incident should leave a new invariant behind. Industry standards help, because they're other people's incidents written down, and geodesy has good ones, such as IOGP's guidance on using the EPSG dataset. A pre-mortem helps too: imagine the thing has failed, then ask why.
+There's no complete answer to finding these rules before something goes wrong. Most of Tobler's came from something breaking, and every incident should leave a new invariant behind. Industry standards help, because they're other people's incidents written down, and geodesy has good ones, such as the International Association of Oil & Gas Producers' (IOGP) guidance on using the EPSG dataset. A pre-mortem helps too: imagine the thing has failed, then ask why.
 
 ## For the engineers
 
@@ -53,4 +53,4 @@ There's no complete answer to finding these rules before something goes wrong. M
 
 ## Worth knowing: invariants
 
-An invariant is something that must be true every time, checked by code rather than left to judgement. In agent systems the useful split is that skills hold conventions and judgement, and invariants make the must-never-break rules true by construction. Topology rules and attribute domains in a geodatabase are invariants; so are database constraints like NOT NULL. To go further, Bertrand Meyer's "design by contract" is the classic idea, and Gary Klein's short HBR piece "Performing a Project Premortem" is a good way to find them early.
+An invariant is something that must be true every time, checked by code rather than left to judgement. In agent systems the useful split is that skills hold conventions and judgement, and invariants make the must-never-break rules true by construction. Topology rules and attribute domains in a geodatabase are invariants; so are database constraints like NOT NULL. To go further, Bertrand Meyer's "design by contract" is the classic idea, and Gary Klein's short Harvard Business Review piece "Performing a Project Premortem" is a good way to find them early.
