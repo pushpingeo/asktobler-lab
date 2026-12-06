@@ -13,7 +13,7 @@ evidence:
   - /ntr-lab/eval/runs/v2-test/summary.json
 ---
 
-When a big mine or dam runs late, the cause is often outside the engineering. A study of 50 mining and oil and gas projects, published in the Proceedings of the National Academy of Sciences in 2014, found that the most common cost of conflict with local communities was lost production from delays. For a world-class mine with a capital budget of $3bn–5bn, interviewees put it at roughly $20m a week.
+When a big mine or dam runs late, the cause is often outside the engineering. A study of 50 mining projects, published in the Proceedings of the National Academy of Sciences in 2014, found that the most common cost of conflict with local communities was lost production from delays. For a world-class mine with a capital budget of $3bn–5bn, interviewees put it at roughly $20m a week.
 
 The energy industry calls these non-technical risks (NTR): land, livelihoods, wildlife, Indigenous rights and heritage. Much of it shows on a map before anything is built: homes inside the planned footprint, a protected wetland downstream, graves inside the fence line. Screening for it is everyday GIS work. An analyst pulls the layers together, measures distances and gives the opportunity manager a list of things to worry about while changing course is still cheap.
 
