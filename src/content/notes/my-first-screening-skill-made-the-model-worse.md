@@ -4,7 +4,7 @@ date: 2026-12-02
 summary: Big projects are more often held up by land, people and wildlife than by engineering, and much of that risk shows on a map. Rob wrote down how a GIS analyst screens for it, gave the method to Claude and tested it on 45 real IFC projects. Version one made Claude worse. Version two halved the risks it missed.
 kind: experiment
 map: ntr
-draft: true
+draft: false
 evidence:
   - https://pmc.ncbi.nlm.nih.gov/articles/PMC4040549/
   - https://www.clarku.edu/news/?p=16491
