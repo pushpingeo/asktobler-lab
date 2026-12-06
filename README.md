@@ -15,7 +15,7 @@ node scripts/fabrication-review.mjs                  # Claude reads each note ag
 
 The second needs an `ANTHROPIC_API_KEY` repository secret (or environment variable locally). Without it, it says it skipped.
 
-The old archive (Spatial Miscellany and LinkedIn pieces) was removed from the site in December 2026. It's kept in git at the tag `archive-before-ai-lab`.
+The old archive (Spatial Miscellany and LinkedIn pieces) was removed from the site in December 2026. It's kept in git on the `archive` branch.
 
 ## Writing a note
 
