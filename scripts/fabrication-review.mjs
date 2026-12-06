@@ -99,17 +99,20 @@ async function review(note, evidence) {
       max_tokens: 4000,
       system: SYSTEM,
       tools: [tool],
-      tool_choice: { type: "tool", name: "report_findings" },
+      // Sonnet 5.5 refuses a forced tool_choice ("tool" or "any"), so the tool is offered
+      // and the prompt asks for it; a reply without the call is reported as a failure.
+      tool_choice: { type: "auto" },
       messages: [{
         role: "user",
-        content: `${evidence.parts.join("\n\n")}\n\n<note title="${note.data.title}">\n${note.body}\n</note>\n\nCheck the note against the evidence and report your findings.`,
+        content: `${evidence.parts.join("\n\n")}\n\n<note title="${note.data.title}">\n${note.body}\n</note>\n\nCheck the note against the evidence, then call report_findings once with what you found (an empty list if nothing).`,
       }],
     }),
   });
   if (!res.ok) throw new Error(`API ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const body = await res.json();
   const call = body.content.find((b) => b.type === "tool_use");
-  return { findings: call?.input?.findings ?? [], usage: body.usage, stop: body.stop_reason };
+  if (!call) throw new Error("the reviewer replied without calling report_findings, so there's no result");
+  return { findings: call.input?.findings ?? [], usage: body.usage, stop: body.stop_reason };
 }
 
 const lines = ["## Fabrication check", ""];
