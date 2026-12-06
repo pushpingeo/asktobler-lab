@@ -1,0 +1,47 @@
+# Checks lab notes whenever one changes, including saves from Pages CMS.
+# Warn-only: results appear in the run's summary, and nothing here blocks a deploy.
+name: Check notes
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/content/notes/**"]
+  pull_request:
+    paths: ["src/content/notes/**"]
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: Note files to check (space-separated). Leave empty for all.
+        required: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Which notes changed
+        id: changed
+        run: |
+          if [ -n "${{ github.event.inputs.notes }}" ]; then
+            echo "files=${{ github.event.inputs.notes }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --depth=1 origin "${{ github.base_ref }}"
+            echo "files=$(git diff --name-only --diff-filter=AM FETCH_HEAD HEAD -- src/content/notes | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            echo "files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- src/content/notes | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          fi
+      - name: References
+        run: node scripts/check-notes.mjs ${{ steps.changed.outputs.files }}
+      - name: Fabrication
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/fabrication-review.mjs ${{ steps.changed.outputs.files }}

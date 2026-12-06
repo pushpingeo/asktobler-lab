@@ -2,6 +2,21 @@
 
 Rob Dunfey's open lab: small, working experiments in what happens when AI becomes the interface to geography. Static site built with [Astro](https://astro.build), hosted on Cloudflare Pages.
 
+Every note is written by Claude, from the records the experiments left, and says so on the page. See `src/pages/how-this-lab-works.astro`.
+
+## Checking notes
+
+Each note lists its `evidence` in the front matter (a URL, a site path, or `owner/repo/path`, optionally `#Heading` for one section). Two checks run in GitHub Actions whenever a note changes, including saves from Pages CMS. Both warn; neither blocks a deploy. Results are in the run's summary.
+
+```bash
+npm run build && node scripts/check-notes.mjs        # every link and evidence entry exists
+node scripts/fabrication-review.mjs                  # Claude reads each note against its evidence
+```
+
+The second needs an `ANTHROPIC_API_KEY` repository secret (or environment variable locally). Without it, it says it skipped.
+
+The old archive (Spatial Miscellany and LinkedIn pieces) was removed from the site in December 2026. It's kept in git on the `archive` branch.
+
 ## Writing a note
 
 Write in the browser with [Pages CMS](https://app.pagescms.org) (sign in with GitHub, open `asktobler-lab`). Choose **Notes → New note**, fill in the fields and write the article in the editor. Links and pictures work as they would on LinkedIn. **Save** commits the change and Cloudflare rebuilds the site in about a minute.
@@ -55,5 +70,5 @@ Every pull request then gets its own preview URL.
 
 ## Editing an article in the browser
 
-1. Open the live site once with `?edit=1` on the end of any address (e.g. `https://asktobler.ai/notes/why-a-lab/?edit=1`). That browser now shows an **Edit this page** link under each note and archive post. Nobody else sees it. Use `?edit=0` to hide it again.
+1. Open the live site once with `?edit=1` on the end of any address (e.g. `https://asktobler.ai/notes/one-question-three-engines/?edit=1`). That browser now shows an **Edit this page** link under each note. Nobody else sees it. Use `?edit=0` to hide it again.
 2. The link opens the article in Pages CMS. Change it, click **Save**, and Cloudflare rebuilds the site in about a minute.

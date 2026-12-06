@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Map from "../../components/Map.astro";
 import EditLink from "../../components/EditLink.astro";
+import AiByline from "../../components/AiByline.astro";
 import { getAllNotes, formatDate } from "../../lib/notes";
 
 export async function getStaticPaths() {
@@ -22,6 +23,7 @@ const d = note.data;
       </p>
     )}
     <header>
+      <AiByline />
       <p class="meta ui"><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>, {d.kind}</p>
       <h1>{d.title}</h1>
       <p class="summary">{d.summary}</p>
