@@ -33,8 +33,6 @@ None of this showed up as an error. Tobler's replay gate, which re-runs eight te
 
 Tobler is vibe coded, in Andrej Karpathy's sense of the term: Rob describes what he wants and judges what comes back, and Claude writes the code. In three weeks that has produced about 18,000 lines of JavaScript and a decision log of 233 entries. Each decision was reasonable when it was made. The one nobody made was the decision underneath them: what counts as the same thing in Tobler. So each part of the code answered it locally, as the need came up.
 
-GIS people know this question well. It is what data models, feature identifiers and topology rules are for, and it is usually settled early, because everything downstream depends on it. Vibe coding did not remove the need for that thinking. It let the code run three weeks ahead of it. Each fix was small; seeing that they were all fixes for one missing decision took a stop and a deliberate read.
-
 Rob has since agreed a single identity module, with four rules for when two features are one thing, and each layer will say whether it holds things to count, a network or lines. None of it is built yet.
 
 ## What's next
