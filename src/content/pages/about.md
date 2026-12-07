@@ -1,18 +1,16 @@
 ---
 title: About
 description: About Tobler Lab and Rob Dunfey, who runs it.
-photo: /rob.jpg
+photo: /images/rob.jpg
 photoAlt: Rob Dunfey, smiling, outdoors in a checked shirt
 ---
 
-Tobler Lab is run by Rob Dunfey, who works in geospatial data and lives in Scotland. He started out as a product engineer at Esri and has worked in geomatics in the energy industry since.
+We don't know where the the AI journey will end. Is it the greatest mania since tulips were exchanged for canal houses in Amsterdam? Or are we about to see productivity games that will have us all living on a universal basic income? I for sure don't know, and it's an easy call to say it will probably be somewhere in between - but i do get the feeling the technology will radically change the nature of work, and to better understand how, i felt no better way to learn than to play, to experiment, to use the technology. So the Tobler lab is were I do just that and share my learnings as I go.
 
-The lab is where he tries things out in his own time: small, working experiments with maps, data and AI, tested as properly as he can manage, and written up whether they worked or not. Claude writes the notes; [here's how that works](/how-this-lab-works).
+The Tobler Lab is an experiment in AI, or more specifically aims to document my experiments with AI and Geography. It borrows its name from one of the grand fathers of Geographic Information Systems (GIS), [Waldo Tobler](https://www.tandfonline.com/doi/full/10.1080/15230406.2018.1447399), a pioneer in the field of geography and computing.
 
-Much of the work comes from building [Tobler](https://asktobler.com), a site-screening tool you talk to.
+Given the subject, it seemed only fitting that the lab should be written by AI rather than a mere mortal, so these are the only human written words you will find here. I seed the ideas for the articles, and we have an independent agent fact check against the code base, [here's how that works](/how-this-lab-works).
 
 ## Get in touch
 
-If something here is useful, wrong, or worth a conversation, Rob would like to hear about it. Find him on [LinkedIn](https://www.linkedin.com/in/robdunfey/). The code for everything is on [GitHub](https://github.com/pushpingeo).
-
-Built in Rob's own time, on open data. Views are his own, not his employer's.
+If something here is useful, wrong, or worth a conversation, please get in touch. I can be contacted on [LinkedIn](https://www.linkedin.com/in/robdunfey/). or drop me an email [waldo@asktobler.com](mailto:waldo@asktobler.com). The code for most stuff can be found on [GitHub](https://github.com/pushpingeo).
