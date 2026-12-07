@@ -1,18 +1,26 @@
 ---
-// "Edit this page" link that opens the article in Pages CMS, the browser editor.
+// "Edit this page" link that opens the content in Pages CMS, the browser editor.
 // Hidden for everyone by default. Visit any page with ?edit=1 once to switch it on
 // in that browser (it's remembered), and ?edit=0 to switch it off again.
-const { file } = Astro.props as { file?: string };
+//   file:       a collection entry's file path (a note or a project)
+//   page:       the name of a single-file entry in .pages.yml (home, about, how-it-works)
+//   collection: a whole collection's list (e.g. projects)
+const { file, page, collection: list, label = "Edit this page" } =
+  Astro.props as { file?: string; page?: string; collection?: string; label?: string };
+const base = "https://app.pagescms.org/github/pushpingeo/asktobler-lab/main";
 const path = file?.replace(/^\.\//, "");
 // Pages CMS collection names from .pages.yml, keyed by content folder.
-const collection = path?.startsWith("src/content/notes/") ? "notes" : undefined;
+const collection = path?.startsWith("src/content/notes/") ? "notes"
+  : path?.startsWith("src/content/projects/") ? "projects" : undefined;
 const href = path && collection
-  ? `https://app.pagescms.org/github/pushpingeo/asktobler-lab/main/collection/${collection}/entry/${path.split("/").map(encodeURIComponent).join("/")}`
+  ? `${base}/collection/${collection}/entry/${path.split("/").map(encodeURIComponent).join("/")}`
+  : page ? `${base}/file/${encodeURIComponent(page)}`
+  : list ? `${base}/collection/${encodeURIComponent(list)}`
   : undefined;
 ---
 {href && (
   <p class="edit-link ui" hidden>
-    <a href={href} target="_blank" rel="noopener">Edit this page</a>
+    <a href={href} target="_blank" rel="noopener">{label}</a>
   </p>
 )}
 <script is:inline>

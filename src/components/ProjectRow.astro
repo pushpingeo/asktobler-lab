@@ -1,25 +1,28 @@
 ---
+import { render } from "astro:content";
 import Map from "./Map.astro";
-import type { Project } from "../data/projects";
+import { noteSlug, type Project } from "../lib/content";
 interface Props { project: Project; detail?: boolean }
-const { project: p, detail = false } = Astro.props;
+const { project, detail = false } = Astro.props;
+const p = project.data;
+const note = noteSlug(p.note);
+const { Content } = await render(project);
 ---
-<article class="project" id={p.slug}>
+<article class="project" id={project.id}>
   <Map name={p.map} class="thumb" />
   <div class="project-text">
     <p class="status ui" data-status={p.status}>{p.status}</p>
     <h3>{p.title}</h3>
     <p class="point">{p.point}</p>
-    {detail && <p class="body">{p.body}</p>}
-    {(p.links.length > 0 || p.note) && (
+    {detail && <div class="body"><Content /></div>}
+    {(p.links.length > 0 || note) && (
       <p class="links ui">
         {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
-        {p.note && <a href={`/notes/${p.note}`}>Read the note</a>}
+        {note && <a href={`/notes/${note}`}>Read the note</a>}
       </p>
     )}
   </div>
 </article>
-
 <style>
   .project { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.6rem; align-items: start; padding: 2rem 0; border-top: 1px solid var(--rule); }
   .project h3 { margin-bottom: 0.45rem; }

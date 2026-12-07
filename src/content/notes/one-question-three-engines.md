@@ -3,6 +3,7 @@ title: One question, three engines
 date: 2026-11-22
 summary: Ask a spatial question once and three different engines answer it. When AI writes the analysis, the software underneath becomes a choice rather than a commitment.
 kind: experiment
+draft: false
 map: engines
 mapCaption: Central North Sea fields and pipelines. The demo's Compare view draws each engine's answer as a ring, one inside the other.
 evidence:

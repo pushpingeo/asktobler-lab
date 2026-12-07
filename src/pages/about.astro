@@ -1,22 +1,21 @@
 ---
+import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
-import { SITE } from "../site.config";
+import EditLink from "../components/EditLink.astro";
+import { getPage } from "../lib/content";
+
+// The words live in src/content/pages/about.md, edited in Pages CMS.
+const page = await getPage("about");
+const d = page.data;
+const { Content } = await render(page);
 ---
-<Base title="About" description="About Tobler Lab and Rob Dunfey, who runs it.">
+<Base title={d.title ?? "About"} description={d.description}>
   <section class="wrap about">
-    <img class="photo" src="/rob.jpg" width="800" height="800" alt="Rob Dunfey, smiling, outdoors in a checked shirt" />
+    {d.photo && <img class="photo" src={d.photo} width="800" height="800" alt={d.photoAlt ?? ""} />}
     <div class="prose">
-      <h1>About</h1>
-      <p>Tobler Lab is run by Rob Dunfey, who works in geospatial data and lives in Scotland. He started out as a product engineer at Esri and has worked in geomatics in the energy industry since.</p>
-      <p>The lab is where he tries things out in his own time: small, working experiments with maps, data and AI, tested as properly as he can manage, and written up whether they worked or not. Claude writes the notes; <a href="/how-this-lab-works">here's how that works</a>.</p>
-      <p>Much of the work comes from building <a href="https://asktobler.com">Tobler</a>, a site-screening tool you talk to.</p>
-      <h2>Get in touch</h2>
-      <p>If something here is useful, wrong, or worth a conversation, Rob would like to hear about it.
-        {SITE.links.linkedin && <> Find him on <a href={SITE.links.linkedin}>LinkedIn</a>.</>}
-        {SITE.links.email && <> Email <a href={`mailto:${SITE.links.email}`}>{SITE.links.email}</a>.</>}
-        {" "}The code for everything is on <a href={SITE.links.github}>GitHub</a>.
-      </p>
-      <p class="small">Built in Rob's own time, on open data. Views are his own, not his employer's.</p>
+      <h1>{d.title ?? "About"}</h1>
+      <Content />
+      <EditLink page="about" />
     </div>
   </section>
 </Base>
@@ -24,6 +23,5 @@ import { SITE } from "../site.config";
   .about { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; margin-top: 1.5rem; }
   .about h1 { margin-bottom: 1.2rem; }
   .photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
-  .small { font-size: 0.95rem; color: var(--ink-soft); }
   @media (max-width: 44rem) { .about { grid-template-columns: 1fr; } .photo { max-width: 12rem; } }
 </style>

@@ -3,21 +3,22 @@ import Base from "../layouts/Base.astro";
 import Map from "../components/Map.astro";
 import ProjectRow from "../components/ProjectRow.astro";
 import NoteList from "../components/NoteList.astro";
-import { projects } from "../data/projects";
-import { SITE } from "../site.config";
+import EditLink from "../components/EditLink.astro";
+import { render } from "astro:content";
 import { getNotes } from "../lib/notes";
+import { getProjects, getPage, inlineLinks } from "../lib/content";
 
 const notes = (await getNotes()).slice(0, 4);
+const projects = await getProjects();
+const home = await getPage("home");
+const h = home.data;
+const { Content: Intro } = await render(home);
 ---
 <Base>
   <section class="hero wrap">
     <div class="hero-text">
-      <h1>{SITE.tagline}</h1>
-      <p class="lede">
-        A small, open lab for experiments in what happens when AI becomes the way in to
-        geography. Most of them run in your browser, on open data.
-      </p>
-      <p class="lede">Some work. Some don't. Claude writes both up, from the records the work left behind.</p>
+      <h1>{h.heading}</h1>
+      <div class="lede"><Intro /></div>
       <p class="hero-links">
         <a class="btn" href="/projects">See the projects</a>
         <a class="btn btn-dark" href="/how-this-lab-works">How this lab works</a>
@@ -33,15 +34,14 @@ const notes = (await getNotes()).slice(0, 4);
           <span><i class="k-lic"></i>Licences</span>
           <span><i class="k-well"></i>Wells</span>
         </div>
-        <p class="credit">The North Sea, drawn from open data: NSTA, The Crown Estate and Natural Earth.
-        The same data sits behind <a href="/projects#three-engines">One question, three engines</a>.</p>
+        <p class="credit" set:html={inlineLinks(h.mapCredit)} />
       </figcaption>
     </figure>
   </section>
 
   <section class="wrap block">
     <div class="block-head">
-      <h2>What Rob's working on</h2>
+      <h2>{h.projectsHeading}</h2>
       <a class="all" href="/projects">All projects</a>
     </div>
     {projects.slice(0, 3).map((p) => <ProjectRow project={p} />)}
@@ -49,11 +49,13 @@ const notes = (await getNotes()).slice(0, 4);
 
   <section class="wrap block">
     <div class="block-head">
-      <h2>Latest notes</h2>
+      <h2>{h.notesHeading}</h2>
       <a class="all" href="/notes">All notes</a>
     </div>
     <NoteList notes={notes} />
   </section>
+
+  <section class="wrap"><EditLink page="home" label="Edit the home page" /></section>
 
 </Base>
 

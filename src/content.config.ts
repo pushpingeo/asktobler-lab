@@ -23,4 +23,35 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { notes };
+// Project cards on the home and Projects pages. The body is the longer description.
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  schema: z.object({
+    title: z.string(),
+    order: z.coerce.number().default(99),
+    status: z.enum(["Live", "Building", "Write-up coming"]),
+    point: z.string(), // the one thing it shows
+    map: z.string(), // src/maps/<map>.svg
+    links: z.array(z.object({ label: z.string(), href: z.string() })).nullish().transform((v) => v ?? []),
+    // Path of the note that explains it, as Pages CMS saves it: src/content/notes/<slug>.md
+    note: z.string().nullish(),
+  }),
+});
+
+// Home, About and How this lab works. Each page uses only the fields it needs.
+const pages = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/pages" }),
+  schema: z.object({
+    title: z.string().optional(),
+    description: z.string().optional(),
+    heading: z.string().optional(),
+    lede: z.string().optional(),
+    mapCredit: z.string().optional(),
+    projectsHeading: z.string().optional(),
+    notesHeading: z.string().optional(),
+    photo: z.string().optional(),
+    photoAlt: z.string().optional(),
+  }),
+});
+
+export const collections = { notes, projects, pages };

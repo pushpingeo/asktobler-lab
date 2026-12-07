@@ -81,3 +81,151 @@ content:
         type: rich-text
         options:
           media: images
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: "{primary}.md"
+    create:
+      label: New project
+    view:
+      fields: [title, status, order]
+      primary: title
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: order
+        label: Order
+        type: number
+        required: true
+        default: 99
+        description: Lowest first. The home page shows the first three.
+      - name: status
+        label: Status
+        type: select
+        required: true
+        default: Building
+        options:
+          values: [Live, Building, Write-up coming]
+      - name: point
+        label: The point
+        type: string
+        required: true
+        description: The one thing this project shows, in a sentence. Shown on the home page and the Projects page.
+      - name: map
+        label: Map
+        type: select
+        required: true
+        description: The thumbnail map drawn from open data.
+        options:
+          values:
+            - { value: engines, label: One question, three engines }
+            - { value: north-sea, label: North Sea }
+            - { value: ntr, label: NTR screening }
+            - { value: simops, label: SIMOPS }
+            - { value: atlas, label: Atlas }
+      - name: links
+        label: Links
+        type: object
+        list: true
+        description: Buttons under the card, such as Try it and Code.
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: href
+            label: Address
+            type: string
+            required: true
+      - name: note
+        label: Note that explains it
+        type: reference
+        description: Optional. Adds a "Read the note" link.
+        options:
+          collection: notes
+          label: "{fields.title}"
+          search: title
+      - name: body
+        label: Description
+        type: rich-text
+        description: A short paragraph, shown on the Projects page only.
+
+  - name: home
+    label: Home page
+    type: file
+    path: src/content/pages/home.md
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+      - name: body
+        label: Introduction
+        type: rich-text
+        description: The paragraphs under the heading.
+      - name: mapCredit
+        label: Map credit
+        type: text
+        description: The line under the North Sea map. Write links as [words](address).
+      - name: projectsHeading
+        label: Projects heading
+        type: string
+      - name: notesHeading
+        label: Notes heading
+        type: string
+
+  - name: about
+    label: About page
+    type: file
+    path: src/content/pages/about.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description for search and link previews
+        type: text
+      - name: photo
+        label: Photo
+        type: image
+        options:
+          media: images
+      - name: photoAlt
+        label: Photo description
+        type: string
+        description: What the photo shows, for screen readers.
+      - name: body
+        label: Page
+        type: rich-text
+        options:
+          media: images
+
+  - name: how-it-works
+    label: How this lab works
+    type: file
+    path: src/content/pages/how-this-lab-works.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description for search and link previews
+        type: text
+      - name: lede
+        label: Opening line
+        type: text
+      - name: body
+        label: Page
+        type: rich-text
+        options:
+          media: images

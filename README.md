@@ -2,7 +2,7 @@
 
 Rob Dunfey's open lab: small, working experiments in what happens when AI becomes the interface to geography. Static site built with [Astro](https://astro.build), hosted on Cloudflare Pages.
 
-Every note is written by Claude, from the records the experiments left, and says so on the page. See `src/pages/how-this-lab-works.astro`.
+Every note is written by Claude, from the records the experiments left, and says so on the page. See `src/content/pages/how-this-lab-works.md`.
 
 ## Checking notes
 
@@ -39,9 +39,14 @@ draft: false            # true = unlisted preview page, not in lists or RSS
 ---
 ```
 
-## Projects
+## Projects and pages
 
-Edit `src/data/projects.ts`. Each project has one point it makes, a status (Live, Building, Write-up coming), a map and links.
+The project cards and the Home, About and How this lab works pages are edited in Pages CMS too (**Projects**, **Home page**, **About page**, **How this lab works**).
+
+- Projects are files in `src/content/projects/`. Each has one point it makes, a status (Live, Building, Write-up coming), a map, links, an optional note it links to, and a short description as the body. **Order** sets the order; the home page shows the first three.
+- The pages are files in `src/content/pages/`. Page layout (the map, buttons and nav) stays in `src/pages/`.
+
+With `?edit=1` on any page, an edit link appears that opens that content in the editor.
 
 ## Maps
 
