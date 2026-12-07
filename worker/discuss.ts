@@ -1,22 +1,19 @@
-// POST /api/discuss: "Ask this note" and "Argue the other side".
+// /api/discuss: "Ask this note" and "Argue the other side".
 //
-// A Cloudflare Pages Function, deployed with the site. The browser sends only
+// Runs in the site's Worker (worker/index.ts). The browser sends only
 // { id, mode, messages }. The note text and the instructions are added here, so the
 // endpoint can only talk about lab notes and can't be borrowed as a free chatbot.
 //
-// Needs, in the Pages project settings:
-//   ANTHROPIC_API_KEY  secret
-//   LIMITS             KV namespace binding (daily limits)
-// Optional variables: MODEL, PER_VISITOR_DAILY, TOTAL_DAILY.
-// Without the key or the KV binding it answers 503 and the page says it's switched off.
+// Needs one secret on the asktobler-lab Worker: ANTHROPIC_API_KEY.
+// Without it, GET answers { ready: false } and the page keeps the panel hidden.
+// Per-visitor rate limit: the DISCUSS_LIMIT binding in wrangler.jsonc.
+// Overall spend: set a monthly limit on the key in the Claude Console.
 
-interface Env {
+export interface Env {
   ANTHROPIC_API_KEY?: string;
-  LIMITS?: KVNamespace;
+  DISCUSS_LIMIT?: { limit: (o: { key: string }) => Promise<{ success: boolean }> };
   ASSETS: { fetch: (req: Request | string) => Promise<Response> };
   MODEL?: string;
-  PER_VISITOR_DAILY?: string;
-  TOTAL_DAILY?: string;
   ANTHROPIC_URL?: string; // for local testing against a stand-in
 }
 type Msg = { role: "user" | "assistant"; content: string };
@@ -42,11 +39,11 @@ const MODES = {
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
-// GET tells the page whether the feature is set up, so the panel stays hidden until it is.
-export const onRequestGet = ({ env }: { env: Env }) => json(200, { ready: Boolean(env.ANTHROPIC_API_KEY && env.LIMITS) });
-
-export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
-  if (!env.ANTHROPIC_API_KEY || !env.LIMITS) {
+export async function handleDiscuss(request: Request, env: Env): Promise<Response> {
+  // GET tells the page whether the feature is set up, so the panel stays hidden until it is.
+  if (request.method === "GET") return json(200, { ready: Boolean(env.ANTHROPIC_API_KEY) });
+  if (request.method !== "POST") return json(405, { message: "Method not allowed." });
+  if (!env.ANTHROPIC_API_KEY) {
     return json(503, { message: "This feature isn't switched on yet." });
   }
 
@@ -72,14 +69,12 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   if (!noteRes.ok) return json(404, { message: "That note can't be discussed." });
   const note = (await noteRes.json()) as { title: string; date: string; summary: string; seed: string | null; body: string };
 
-  // Daily limits, per visitor and overall. KV counts are approximate; that's fine here.
-  const day = new Date().toISOString().slice(0, 10);
+  // Per-visitor rate limit (a few questions a minute). Cloudflare's counter is per location
+  // and approximate, which is fine for stopping a runaway loop.
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const perKey = `discuss:${day}:${ip}`;
-  const allKey = `discuss:${day}:all`;
-  const [mine, all] = await Promise.all([env.LIMITS.get(perKey), env.LIMITS.get(allKey)]).then((v) => v.map((x) => +(x ?? 0) || 0));
-  if (mine >= +(env.PER_VISITOR_DAILY || 20)) return json(429, { message: "You've reached today's limit. Try again tomorrow." });
-  if (all >= +(env.TOTAL_DAILY || 500)) return json(429, { message: "The lab has reached today's limit. Try again tomorrow." });
+  if (env.DISCUSS_LIMIT && !(await env.DISCUSS_LIMIT.limit({ key: ip })).success) {
+    return json(429, { message: "That's a lot of questions in a minute. Wait a moment and try again." });
+  }
 
   const noteText = [
     `NOTE: ${note.title} (${note.date})`,
@@ -115,11 +110,6 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     return json(503, { message: "Claude is busy or unavailable. Try again in a minute." });
   }
 
-  await Promise.all([
-    env.LIMITS.put(perKey, String(mine + 1), { expirationTtl: 60 * 60 * 26 }),
-    env.LIMITS.put(allKey, String(all + 1), { expirationTtl: 60 * 60 * 26 }),
-  ]);
-
   if (!upstream.ok) {
     const status = upstream.status === 429 || upstream.status === 529 ? 503 : 502;
     return json(status, { message: "Claude is busy or unavailable. Try again in a minute." });
@@ -129,7 +119,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   if (!text) return json(502, { message: "Claude returned nothing. Try again." });
   if (out.stop_reason === "max_tokens") text += " …(cut short)";
   return json(200, { text });
-};
+}
 
 function validMessages(raw: unknown): Msg[] | null {
   if (!Array.isArray(raw) || raw.length === 0 || raw.length > MAX_TURNS) return null;

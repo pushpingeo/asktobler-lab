@@ -64,9 +64,11 @@ npm run dev      # http://localhost:4321
 npm run build    # output in dist/
 ```
 
-## Hosting on Cloudflare Pages
+## Hosting on Cloudflare
 
-1. Cloudflare dashboard: Workers & Pages, Create, Pages, Connect to Git, pick `pushpingeo/asktobler-lab`.
+The site is a Cloudflare Worker with static assets, deployed by Workers Builds on every push to `main` (`npm run build`, then `npx wrangler deploy`, which reads `wrangler.jsonc`). Pages are served straight from `dist/`; only `/api/*` runs Worker code (`worker/`). The steps below are how it was first connected.
+
+1. Cloudflare dashboard: Workers & Pages, Create, Connect to Git, pick `pushpingeo/asktobler-lab`.
 2. Framework preset: Astro. Build command `npm run build`, output directory `dist`.
 3. Custom domains: add `asktobler.ai` (and `www.asktobler.ai` if you want it).
 4. Optional: Web Analytics on the project, which is cookie-free.
@@ -79,15 +81,11 @@ Three optional parts of a note, all set in Pages CMS:
 
 - **Seed**: a sentence or two in Rob's own words on the point of the note. Shown under the title as a message to Claude, labelled with `seedLabel` in `src/site.config.ts`.
 - **Worth watching**: one or two videos from an authoritative source, each with a start time and a line on why. Nothing loads from YouTube until the reader clicks. Every link is checked to exist (title and channel) before it goes in; start times come from a transcript or chapter list, never a guess.
-- **Talk to this note** (on by default, untick "Ask and argue panel" to hide): "Ask this note" and "Argue the other side", answered by Claude Haiku from the note alone. The browser sends only the note id, the mode and the reader's words; `functions/api/discuss.ts` (a Cloudflare Pages Function) adds the instructions and the note text from `/discuss/<id>.json`, which is built with the site. Nothing is stored.
+- **Talk to this note** (on by default, untick "Ask and argue panel" to hide): "Ask this note" and "Argue the other side", answered by Claude Haiku from the note alone. The browser sends only the note id, the mode and the reader's words; `worker/discuss.ts` adds the instructions and the note text from `/discuss/<id>.json`, which is built with the site. Nothing is stored. One visitor can ask at most 6 questions a minute (`DISCUSS_LIMIT` in `wrangler.jsonc`).
 
-The panel stays hidden until the function is set up. In the Cloudflare dashboard, Workers & Pages, `asktobler-lab`, Settings:
+The panel stays hidden until the Worker has an API key. In the Cloudflare dashboard: Workers & Pages, `asktobler-lab`, Settings, Variables and secrets, add `ANTHROPIC_API_KEY` as a **Secret**. It takes effect straight away. Also set a monthly spend limit on that key in the Claude Console.
 
-1. **Variables and secrets**: add `ANTHROPIC_API_KEY` as a secret (Production). Optional plain variables: `MODEL` (default `claude-haiku-5-5`), `PER_VISITOR_DAILY` (default 20), `TOTAL_DAILY` (default 500).
-2. **Bindings**: add a KV namespace binding named `LIMITS` (create a namespace called `asktobler-lab-limits` first, under Storage & Databases, KV).
-3. Retry the latest deployment so it picks them up.
-
-Also set a monthly spend limit on the key in the Claude Console. To test locally: put `ANTHROPIC_API_KEY=...` in `.dev.vars`, `npm run build`, then `npx wrangler pages dev dist --kv LIMITS`.
+To test locally: put `ANTHROPIC_API_KEY=...` in `.dev.vars`, `npm run build`, then `npx wrangler dev`.
 
 ## Editing an article in the browser
 
