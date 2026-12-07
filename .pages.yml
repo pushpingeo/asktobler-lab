@@ -41,6 +41,10 @@ content:
         type: text
         required: true
         description: One or two sentences. Used under the title, in lists, RSS and link previews.
+      - name: seed
+        label: Seed (your words)
+        type: text
+        description: Optional. A sentence or two, in your own words, on the point of the note. Shown under the title as yours, not Claude's.
       - name: kind
         label: Kind
         type: select
@@ -76,6 +80,22 @@ content:
         type: string
         list: true
         description: Where the facts can be checked. A URL, or owner/repo/path, optionally with #Heading for one section. The fabrication check reads these.
+      - name: watch
+        label: Worth watching
+        type: object
+        list: true
+        description: Optional. One or two videos from an authoritative source that explain an idea in the note. Claude checks each link exists before adding it.
+        fields:
+          - { name: title, label: Video title, type: string, required: true }
+          - { name: channel, label: Channel, type: string, required: true }
+          - { name: url, label: YouTube address, type: string, required: true }
+          - { name: start, label: Start at (seconds), type: number }
+          - { name: why, label: Why watch it, type: text, required: true }
+      - name: discuss
+        label: Ask and argue panel
+        type: boolean
+        default: true
+        description: Shows "Ask this note" and "Argue the other side" at the end of the note.
       - name: body
         label: Article
         type: rich-text

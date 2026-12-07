@@ -12,6 +12,11 @@ evidence:
   - /ntr-lab/skills/ntr-screening-ifc/SKILL.md
   - /ntr-lab/README.md
   - /ntr-lab/eval/runs/v2-test/summary.json
+watch:
+  - title: Carrying Out Error Analysis
+    channel: DeepLearningAI (Andrew Ng)
+    url: https://www.youtube.com/watch?v=JoAxZsdw_3w
+    why: Andrew Ng on sorting a model's mistakes by type and counting them before deciding what to fix. It predates large language models, but it is the same habit that traced most of version one's misses to two rules.
 ---
 
 When a big mine or dam runs late, the cause is often outside the engineering. A study of 50 mining projects, published in the Proceedings of the National Academy of Sciences in 2014, found that the most common cost of conflict with local communities was lost production from delays. For a world-class mine with a capital budget of $3bn–5bn, interviewees put it at roughly $20m a week.

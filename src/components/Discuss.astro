@@ -1,0 +1,149 @@
+---
+// "Ask this note" and "Argue the other side". The browser sends only the note's id,
+// the mode and the reader's words; the prompt and the note text are added on the
+// server (functions/api/discuss.ts), so the endpoint can't be used as a general chatbot.
+const { id, title } = Astro.props as { id: string; title: string };
+---
+<section class="discuss" data-id={id} hidden aria-labelledby="discuss-h">
+  <h2 id="discuss-h">Talk to this note</h2>
+  <p class="discuss-intro">
+    Ask Claude about this note, or have it make the best case against it. It answers from the note alone, using Claude Haiku, Anthropic's smallest model. Nothing you type is stored.
+  </p>
+
+  <div class="discuss-tabs ui" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-mode="ask">Ask this note</button>
+    <button type="button" role="tab" aria-selected="false" data-mode="argue">Argue the other side</button>
+  </div>
+
+  <div class="discuss-log" aria-live="polite"></div>
+
+  <form class="discuss-form">
+    <label class="visually-hidden" for={`q-${id}`}>Your question</label>
+    <textarea id={`q-${id}`} rows="2" maxlength="500" placeholder={`Ask about “${title}”`}></textarea>
+    <div class="discuss-actions">
+      <button class="btn btn-dark" type="submit">Ask</button>
+      <button class="discuss-reset ui" type="button" hidden>Start again</button>
+    </div>
+  </form>
+  <p class="discuss-note ui">Claude can be wrong. If an answer and the note disagree, trust the note and its evidence.</p>
+</section>
+
+<script>
+  type Msg = { role: "user" | "assistant"; content: string };
+
+  // Show the panel only once the server side is set up (API key and daily limits).
+  fetch("/api/discuss")
+    .then((r) => (r.ok ? r.json() : { ready: false }))
+    .then((d) => { if (d.ready) document.querySelectorAll<HTMLElement>(".discuss").forEach((b) => (b.hidden = false)); })
+    .catch(() => {});
+
+  for (const box of document.querySelectorAll<HTMLElement>(".discuss")) {
+    const id = box.dataset.id!;
+    const log = box.querySelector<HTMLElement>(".discuss-log")!;
+    const form = box.querySelector<HTMLFormElement>(".discuss-form")!;
+    const input = form.querySelector("textarea")!;
+    const send = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const reset = box.querySelector<HTMLButtonElement>(".discuss-reset")!;
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>("[data-mode]")];
+    const placeholders = { ask: input.placeholder, argue: "Optional: which part to push back on" };
+    let mode: "ask" | "argue" = "ask";
+    let history: Msg[] = [];
+    let busy = false;
+
+    const bubble = (who: "you" | "claude" | "error", text: string) => {
+      const el = document.createElement("div");
+      el.className = `msg msg-${who}`;
+      const label = document.createElement("p");
+      label.className = "msg-who ui";
+      label.textContent = who === "you" ? "You" : who === "claude" ? (mode === "argue" ? "Claude, arguing the other side" : "Claude") : "Couldn't answer";
+      el.append(label);
+      // Plain text only: paragraphs split on blank lines. No HTML from the model reaches the page.
+      for (const para of text.split(/\n{2,}/)) {
+        const p = document.createElement("p");
+        p.textContent = para.replace(/\*\*(.+?)\*\*/g, "$1");
+        el.append(p);
+      }
+      log.append(el);
+      return el;
+    };
+
+    const setMode = (m: "ask" | "argue") => {
+      if (busy) return;
+      mode = m;
+      history = [];
+      log.replaceChildren();
+      reset.hidden = true;
+      for (const t of tabs) t.setAttribute("aria-selected", String(t.dataset.mode === m));
+      input.placeholder = placeholders[m];
+      send.textContent = m === "argue" ? "Make the case against" : "Ask";
+    };
+    for (const t of tabs) t.addEventListener("click", () => setMode(t.dataset.mode as "ask" | "argue"));
+    reset.addEventListener("click", () => setMode(mode));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      let text = input.value.trim();
+      if (!text && mode === "ask") return input.focus();
+      if (!text) text = history.length ? "Push harder on the weakest point." : "Make the strongest case against this note.";
+
+      const before = history; // roll back to this if the request fails
+      history = [...history, { role: "user", content: text }];
+      bubble("you", text);
+      input.value = "";
+      busy = true;
+      send.disabled = true;
+      const waiting = bubble("claude", "Thinking…");
+      waiting.classList.add("msg-wait");
+
+      try {
+        const res = await fetch("/api/discuss", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ id, mode, messages: history }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || "The service didn't answer. Try again later.");
+        waiting.remove();
+        bubble("claude", data.text);
+        history = [...history, { role: "assistant", content: data.text }];
+        reset.hidden = false;
+        if (mode === "argue") send.textContent = "Push back again";
+      } catch (err) {
+        waiting.remove();
+        history = before; // never leave half an exchange in the history
+        log.lastElementChild?.remove(); // the "You" bubble for the failed question
+        bubble("error", (err as Error).message || "Something went wrong.");
+        input.value = text;
+      } finally {
+        busy = false;
+        send.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .discuss { max-width: var(--measure); margin-top: 3.5rem; padding: 1.6rem 1.6rem 1.2rem; background: var(--tint); border-radius: 16px; }
+  .discuss h2 { font-size: 1.7rem; margin-bottom: 0.7rem; }
+  .discuss-intro { color: var(--ink-soft); }
+  .discuss-tabs { display: flex; gap: 0.4rem; margin: 1rem 0; flex-wrap: wrap; }
+  .discuss-tabs button { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 0.45rem 1rem; border-radius: 999px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+  .discuss-tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+  .discuss-log :global(.msg p) { margin: 0 0 0.8em; }
+  .discuss-log:not(:empty) { margin-bottom: 1rem; }
+  .discuss-log :global(.msg) { padding: 0.9rem 1.1rem 0.2rem; border-radius: 12px; margin-bottom: 0.7rem; background: #fff; line-height: 1.55; }
+  .discuss-log :global(.msg-you) { background: transparent; border: 1px solid var(--rule); }
+  .discuss-log :global(.msg-claude) { border-left: 4px solid var(--orange); }
+  .discuss-log :global(.msg-error) { border-left: 4px solid #b3412b; color: var(--ink-soft); }
+  .discuss-log :global(.msg-wait p:last-child) { color: var(--ink-soft); }
+  .discuss-log :global(.msg-who) { color: var(--ink-soft); font-weight: 600; margin-bottom: 0.3rem; }
+  .discuss textarea { width: 100%; font: inherit; font-size: 1rem; padding: 0.7rem 0.9rem; border: 1px solid #c9ced3; border-radius: 10px; resize: vertical; background: #fff; color: var(--ink); }
+  .discuss textarea:focus { outline: 3px solid var(--orange); outline-offset: 1px; }
+  .discuss-actions { display: flex; align-items: center; gap: 1rem; margin-top: 0.7rem; }
+  .discuss-actions .btn { border: 0; cursor: pointer; font-family: inherit; }
+  .discuss-actions .btn:disabled { opacity: 0.6; cursor: wait; }
+  .discuss-reset { background: none; border: 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); cursor: pointer; font-family: inherit; }
+  .discuss-note { color: var(--ink-soft); margin: 0.9rem 0 0; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>

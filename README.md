@@ -73,6 +73,22 @@ npm run build    # output in dist/
 
 Every pull request then gets its own preview URL.
 
+## Seed, videos and "Talk to this note"
+
+Three optional parts of a note, all set in Pages CMS:
+
+- **Seed**: a sentence or two in Rob's own words on the point of the note. Shown under the title as a message to Claude, labelled with `seedLabel` in `src/site.config.ts`.
+- **Worth watching**: one or two videos from an authoritative source, each with a start time and a line on why. Nothing loads from YouTube until the reader clicks. Every link is checked to exist (title and channel) before it goes in; start times come from a transcript or chapter list, never a guess.
+- **Talk to this note** (on by default, untick "Ask and argue panel" to hide): "Ask this note" and "Argue the other side", answered by Claude Haiku from the note alone. The browser sends only the note id, the mode and the reader's words; `functions/api/discuss.ts` (a Cloudflare Pages Function) adds the instructions and the note text from `/discuss/<id>.json`, which is built with the site. Nothing is stored.
+
+The panel stays hidden until the function is set up. In the Cloudflare dashboard, Workers & Pages, `asktobler-lab`, Settings:
+
+1. **Variables and secrets**: add `ANTHROPIC_API_KEY` as a secret (Production). Optional plain variables: `MODEL` (default `claude-haiku-5-5`), `PER_VISITOR_DAILY` (default 20), `TOTAL_DAILY` (default 500).
+2. **Bindings**: add a KV namespace binding named `LIMITS` (create a namespace called `asktobler-lab-limits` first, under Storage & Databases, KV).
+3. Retry the latest deployment so it picks them up.
+
+Also set a monthly spend limit on the key in the Claude Console. To test locally: put `ANTHROPIC_API_KEY=...` in `.dev.vars`, `npm run build`, then `npx wrangler pages dev dist --kv LIMITS`.
+
 ## Editing an article in the browser
 
 1. Open the live site once with `?edit=1` on the end of any address (e.g. `https://asktobler.ai/notes/one-question-three-engines/?edit=1`). That browser now shows an **Edit this page** link under each note. Nobody else sees it. Use `?edit=0` to hide it again.

@@ -9,6 +9,12 @@ mapCaption: Central North Sea fields and pipelines. The demo's Compare view draw
 evidence:
   - pushpingeo/north-sea-geo-demo/README.md
   - pushpingeo/north-sea-geo-demo/js/app.js
+watch:
+  - title: The New Code
+    channel: AI Engineer (talk by Sean Grove, OpenAI)
+    url: https://www.youtube.com/watch?v=8rABwKRsec4
+    start: 202
+    why: An OpenAI researcher argues that the written spec, not the code, is the thing worth keeping, because code is a lossy translation of what was meant. The same idea as this note, made for software in general.
 ---
 
 In GIS, the software has usually come first. An organisation picks a platform, its people learn the tools, and years of scripts, models and habits build up around it. Changing vendor means redoing much of that work, which is why few organisations do it.

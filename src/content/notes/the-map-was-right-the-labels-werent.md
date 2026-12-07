@@ -10,6 +10,12 @@ draft: false
 evidence:
   - "pushpingeo/tobler/docs/decisions.md#3 Dec 2026 (afternoon, later): invariant 11"
   - "pushpingeo/tobler/docs/decisions.md#28 Nov 2026, mid-morning: outputs designed, cartography skill, geodetic integrity"
+watch:
+  - title: Don't Build Agents, Build Skills Instead
+    channel: AI Engineer (talk by Barry Zhang and Mahesh Murag, Anthropic)
+    url: https://www.youtube.com/watch?v=CEvIs9y1uog
+    start: 288
+    why: Two Anthropic engineers explain what a skill is, a folder of instructions, scripts and other files an agent loads when it needs them. Useful background on why the rules that must never break went into scripts rather than instructions.
 ---
 Geodetic integrity was meant to be the one thing Tobler got right.
 

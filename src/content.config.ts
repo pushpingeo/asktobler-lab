@@ -8,6 +8,8 @@ const notes = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     summary: z.string(),
+    // Rob's own words: the point of the note, as he'd put it to Claude. Optional.
+    seed: z.string().optional(),
     kind: z.enum(["experiment", "essay", "field note"]),
     // Name of a map in src/maps (without .svg) to lead the piece.
     map: z.string().optional(),
@@ -20,6 +22,22 @@ const notes = defineCollection({
     // Each entry is a URL or "owner/repo/path" (optionally "#Heading" for one section).
     // The fabrication check reads these; it warns, it never blocks.
     evidence: z.array(z.string()).default([]),
+    // Videos from authoritative sources that explain an idea in the note.
+    // start is seconds into the video; why is one line on what it adds.
+    watch: z
+      .array(
+        z.object({
+          title: z.string(),
+          channel: z.string(),
+          url: z.string().url(),
+          start: z.coerce.number().optional(),
+          why: z.string(),
+        }),
+      )
+      .nullish()
+      .transform((v) => v ?? []),
+    // Show the "Ask this note" and "Argue the other side" panel. On by default.
+    discuss: z.boolean().default(true),
   }),
 });
 

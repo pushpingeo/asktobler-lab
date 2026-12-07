@@ -3,6 +3,9 @@ import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Map from "../../components/Map.astro";
 import EditLink from "../../components/EditLink.astro";
+import Watch from "../../components/Watch.astro";
+import Discuss from "../../components/Discuss.astro";
+import { SITE } from "../../site.config";
 import { getAllNotes, formatDate } from "../../lib/notes";
 
 export async function getStaticPaths() {
@@ -24,6 +27,13 @@ const d = note.data;
     <header>
       <p class="meta ui"><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>, {d.kind}, <a class="byline" href="/how-this-lab-works">written by Claude</a></p>
       <h1>{d.title}</h1>
+      {d.seed && (
+        <aside class="seed" aria-label="Rob's seed for this note">
+          <p class="seed-label ui">{SITE.seedLabel}</p>
+          <p class="seed-text">{d.seed}</p>
+          <p class="seed-by ui">Rob</p>
+        </aside>
+      )}
       <p class="summary">{d.summary}</p>
     </header>
     {d.map && (
@@ -33,6 +43,8 @@ const d = note.data;
       </figure>
     )}
     <div class="prose"><Content /></div>
+    <Watch videos={d.watch} />
+    {d.discuss && <Discuss id={note.id} title={d.title} />}
     {d.linkedin && <p class="origin ui">First published on LinkedIn on {formatDate(d.date)}. <a href={d.linkedin}>See the original and its comments</a>.</p>}
     <EditLink file={note.filePath} />
     <p class="back ui"><a href="/notes">All notes</a></p>
@@ -49,6 +61,11 @@ const d = note.data;
   .lead-map :global(svg.map-hero) { max-height: 75vh; width: auto; max-width: 100%; }
   .lead-map figcaption { color: var(--ink-soft); margin-top: 0.6rem; }
   .back { margin-top: 3rem; }
+  /* Rob's seed: his own words, set apart from Claude's text like a message to Claude. */
+  .seed { margin: 1.6rem 0 0; padding: 1rem 1.3rem 0.9rem; background: var(--ink); color: #fff; border-radius: 16px 16px 16px 4px; max-width: 36rem; }
+  .seed-label { color: #d3d9de; margin: 0 0 0.35rem; }
+  .seed-text { font-size: 1.15rem; line-height: 1.45; margin: 0; }
+  .seed-by { margin: 0.5rem 0 0; color: var(--orange); font-weight: 600; }
   .draft-banner { max-width: 44rem; margin-top: 1.5rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--orange); background: var(--tint); border-radius: 6px; color: var(--ink-soft); }
   .origin { max-width: var(--measure); margin-top: 2.5rem; padding: 0.9rem 1.1rem; background: var(--tint); border-radius: 10px; color: var(--ink-soft); }
 </style>
