@@ -5,6 +5,7 @@ import Map from "../../components/Map.astro";
 import EditLink from "../../components/EditLink.astro";
 import Watch from "../../components/Watch.astro";
 import Discuss from "../../components/Discuss.astro";
+import AiBadge from "../../components/AiBadge.astro";
 import { SITE } from "../../site.config";
 import { getAllNotes, getPublishedNotes, formatDate } from "../../lib/notes";
 
@@ -33,7 +34,7 @@ const d = note.data;
       </p>
     )}
     <header>
-      <p class="meta ui"><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>, {d.kind}, <a class="byline" href="/how-this-lab-works">written by Claude</a></p>
+      <p class="meta ui"><AiBadge /> <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>, {d.kind}</p>
       <h1>{d.title}</h1>
       {d.seed && (
         <aside class="seed" aria-label="Rob's seed for this note">

@@ -10,6 +10,8 @@ Rob decides what to try, builds it (mostly with Claude), and decides which resul
 
 Claude writes every note on this site. It works from what the experiments left behind: the code, the run outputs, the evaluation results and the decision logs in each repo. Rob doesn't rewrite the notes to sound like him. When he wants to say something in his own words, he says it on [LinkedIn](https://www.linkedin.com/in/robdunfey/), usually with a link back to a note here.
 
+Every note is marked "Written by Claude" next to the European Union's icon for AI-generated content. The European Commission published the icon in 2026 for labelling under its AI Act; the lab uses it voluntarily, as a plain and recognisable label. Where a note opens with a short message to Claude signed by Rob, those words are his, and the only ones in the note that are.
+
 The reason is simple. Rob has far more time to build than to write, and a piece that is mostly AI with a few human words on top, under a person's name, isn't straight with the reader about who wrote it. So the line is drawn clearly instead.
 
 ## How the facts are checked
