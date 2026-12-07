@@ -20,7 +20,10 @@ type Msg = { role: "user" | "assistant"; content: string };
 
 const MAX_TURNS = 8; // messages kept, both sides
 const MAX_USER_CHARS = 500;
-const MAX_TOKENS = 700; // short answers; no extended thinking needed for this
+// Haiku may think before answering, and thinking counts against max_tokens. The argue mode
+// thinks for longer, so 700 left no room for the answer itself. The 180-word rule in the
+// prompt keeps answers short; this is the ceiling, not the target.
+const MAX_TOKENS = 3000;
 
 const SHARED = `You are Claude, answering readers of a note on the Tobler Lab (asktobler.ai), Rob Dunfey's public lab on geography and AI. Every note on the lab is written by Claude from Rob's experiments; any "seed" is Rob's own words on the point of the note.
 
@@ -116,7 +119,10 @@ export async function handleDiscuss(request: Request, env: Env): Promise<Respons
   }
   const out = (await upstream.json()) as { content?: { type: string; text?: string }[]; stop_reason?: string };
   let text = (out.content ?? []).filter((b) => b.type === "text").map((b) => b.text).join("").trim();
-  if (!text) return json(502, { message: "Claude returned nothing. Try again." });
+  if (!text) {
+    const blocks = (out.content ?? []).map((b) => b.type).join(",") || "none";
+    return json(502, { message: `Claude returned nothing (stop: ${out.stop_reason ?? "?"}; blocks: ${blocks}). Try again.` });
+  }
   if (out.stop_reason === "max_tokens") text += " …(cut short)";
   return json(200, { text });
 }
