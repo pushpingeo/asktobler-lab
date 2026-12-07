@@ -22,3 +22,9 @@ export async function getAllNotes() {
 export function formatDate(d: Date) {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
+
+/** Published notes only, newest first, in every build (unlike getNotes, which shows drafts in dev). */
+export async function getPublishedNotes() {
+  const all = await getCollection("notes", ({ data }) => !data.draft);
+  return all.sort(newestFirst);
+}

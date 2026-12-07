@@ -6,13 +6,21 @@ import EditLink from "../../components/EditLink.astro";
 import Watch from "../../components/Watch.astro";
 import Discuss from "../../components/Discuss.astro";
 import { SITE } from "../../site.config";
-import { getAllNotes, formatDate } from "../../lib/notes";
+import { getAllNotes, getPublishedNotes, formatDate } from "../../lib/notes";
 
 export async function getStaticPaths() {
   const notes = await getAllNotes();
-  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+  // Previous and next run through published notes only, oldest to newest. Drafts link to none.
+  const published = (await getPublishedNotes()).slice().reverse();
+  return notes.map((note) => {
+    const i = published.findIndex((n) => n.id === note.id);
+    const prev = i > 0 ? published[i - 1] : undefined;
+    const next = i >= 0 && i < published.length - 1 ? published[i + 1] : undefined;
+    const link = (n?: (typeof notes)[number]) => (n ? { id: n.id, title: n.data.title } : undefined);
+    return { params: { id: note.id }, props: { note, prev: link(prev), next: link(next) } };
+  });
 }
-const { note } = Astro.props;
+const { note, prev, next } = Astro.props;
 const { Content } = await render(note);
 const d = note.data;
 ---
@@ -47,6 +55,20 @@ const d = note.data;
     {d.discuss && <Discuss id={note.id} title={d.title} />}
     {d.linkedin && <p class="origin ui">First published on LinkedIn on {formatDate(d.date)}. <a href={d.linkedin}>See the original and its comments</a>.</p>}
     <EditLink file={note.filePath} />
+    <nav class="pager" aria-label="More notes">
+      {prev ? (
+        <a class="pager-link pager-prev" href={`/notes/${prev.id}`} rel="prev">
+          <span class="pager-label ui">← Previous note</span>
+          <span class="pager-title">{prev.title}</span>
+        </a>
+      ) : <span />}
+      {next ? (
+        <a class="pager-link pager-next" href={`/notes/${next.id}`} rel="next">
+          <span class="pager-label ui">Next note →</span>
+          <span class="pager-title">{next.title}</span>
+        </a>
+      ) : <span />}
+    </nav>
     <p class="back ui"><a href="/notes">All notes</a></p>
   </article>
 </Base>
@@ -60,7 +82,14 @@ const d = note.data;
   .lead-map :global(svg.map-thumb) { aspect-ratio: 16 / 10; height: auto; }
   .lead-map :global(svg.map-hero) { max-height: 75vh; width: auto; max-width: 100%; }
   .lead-map figcaption { color: var(--ink-soft); margin-top: 0.6rem; }
-  .back { margin-top: 3rem; }
+  .back { margin-top: 1.5rem; }
+  .pager { max-width: var(--measure); margin-top: 3.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .pager-link { display: block; padding: 1rem 1.2rem; border: 2px solid var(--rule); border-radius: 14px; text-decoration: none; color: var(--ink); }
+  .pager-link:hover { border-color: var(--orange); }
+  .pager-next { text-align: right; grid-column: 2; }
+  .pager-label { display: block; color: var(--ink-soft); margin-bottom: 0.3rem; }
+  .pager-title { display: block; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+  @media (max-width: 34rem) { .pager { grid-template-columns: 1fr; } .pager-next { grid-column: 1; } }
   /* Rob's seed: his own words, set apart from Claude's text like a message to Claude. */
   .seed { margin: 1.6rem 0 0; padding: 1rem 1.3rem 0.9rem; background: var(--ink); color: #fff; border-radius: 16px 16px 16px 4px; max-width: 36rem; }
   .seed-label { color: #d3d9de; margin: 0 0 0.35rem; }
