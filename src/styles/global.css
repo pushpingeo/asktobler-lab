@@ -81,6 +81,12 @@ p { margin: 0 0 1em; }
 .prose blockquote { margin: 1.8rem 0; padding-left: 1.2rem; border-left: 4px solid var(--orange); font-size: 1.25rem; font-weight: 600; }
 .prose code { font-size: 0.88em; background: var(--tint); padding: 0.08em 0.3em; border-radius: 4px; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+/* Tables in notes */
+.prose table { width: 100%; border-collapse: collapse; margin: 1.8rem 0; font-size: 0.98rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.prose th { text-align: left; font-weight: 700; padding: 0.5rem 1rem 0.5rem 0; border-bottom: 2px solid var(--ink); }
+.prose td { text-align: left; vertical-align: top; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
+.prose td:first-child, .prose th:first-child { white-space: nowrap; }
+.prose th:last-child, .prose td:last-child { padding-right: 0; }
 
 /* Maps */
 .map-wrap svg { display: block; width: 100%; height: auto; }
