@@ -9,6 +9,12 @@ seed: >-
   performance, and whether that is bytes to disk or prefill and decode for an
   LLM, it's the same story.
 kind: experiment
+watch:
+  - title: "Mastering LLM Inference Optimization: From Theory to Cost-Effective Deployment"
+    channel: "AI Engineer (Mark Moyou, NVIDIA)"
+    url: "https://www.youtube.com/watch?v=9tvJ_GYJA-o"
+    start: 378
+    why: "A 34-minute talk from an NVIDIA solutions architect. Prefill and decode are defined here; at 12:51 he compares the work each does for a single request."
 draft: false
 evidence:
   - /spinning-wheel/README.md
