@@ -9,7 +9,7 @@ seed: >-
   performance, and whether that is bytes to disk or prefill and decode for an
   LLM, it's the same story.
 kind: experiment
-draft: true
+draft: false
 evidence:
   - /spinning-wheel/README.md
   - /spinning-wheel/whitelee-run-summary.json
