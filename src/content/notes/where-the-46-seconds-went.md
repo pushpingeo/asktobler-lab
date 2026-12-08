@@ -4,23 +4,29 @@ date: 2026-12-08
 summary: >-
   A Tobler screen felt slow, so the hunt started with the data. Reading
   OpenStreetMap took 2.1 seconds. Claude writing up the findings took 27.9.
-seed: "Performance underpins user experience; IO often underpins performance, and whether that is files to disk or prefill and decode for an LLM, its the same story."
+seed: >-
+  Performance underpins user experience; Input/Output often underpins
+  performance, and whether that is bytes to disk or prefill and decode for an
+  LLM, it's the same story.
 kind: experiment
 draft: true
 evidence:
-  - "/spinning-wheel/README.md"
-  - "/spinning-wheel/whitelee-run-summary.json"
-  - "/spinning-wheel/reader-timings.jsonl"
-  - "pushpingeo/tobler/js/osmsnapshot.js"
-  - "pushpingeo/tobler/js/osmchecks.js"
-  - "pushpingeo/tobler/CLAUDE.md"
-  - "pushpingeo/tobler/docs/decisions.md#7 Dec 2026 (~15:00): the OpenStreetMap copy in runs: a longer wait, edge caching (from the 7 Dec digest)"
-  - "pushpingeo/ai-living-world-atlas/osm/build.py"
-  - "https://platform.claude.com/docs/en/about-claude/pricing"
+  - /spinning-wheel/README.md
+  - /spinning-wheel/whitelee-run-summary.json
+  - /spinning-wheel/reader-timings.jsonl
+  - pushpingeo/tobler/js/osmsnapshot.js
+  - pushpingeo/tobler/js/osmchecks.js
+  - pushpingeo/tobler/CLAUDE.md
+  - >-
+    pushpingeo/tobler/docs/decisions.md#7 Dec 2026 (~15:00): the OpenStreetMap
+    copy in runs: a longer wait, edge caching (from the 7 Dec digest)
+  - pushpingeo/ai-living-world-atlas/osm/build.py
+  - https://platform.claude.com/docs/en/about-claude/pricing
+discuss: true
 ---
 After the plan was approved, a Tobler screen of a wind farm site at Whitelee, south of Glasgow, took about 46 seconds. Reading OpenStreetMap took 2.1 of them. Claude writing up the findings took 27.9.
 
-In desktop GIS the spinning wheel is often input and output: a big layer coming off disk, a slow server, a network share. So the search for Tobler's slow seconds started with its data, and took two wrong turns before a log of every request showed where the time went.
+In desktop GIS the spinning wheel is often input and output: a big layer coming off disk, a slow server, a network share or broken link. So the search for Tobler's slow seconds started with its data, and took two wrong turns before a log of every request showed where the time went.
 
 ## Two wrong turns
 
@@ -35,7 +41,7 @@ That was the first wrong turn. The test asked for every kind of feature within 1
 A real screen of Whitelee, recorded by the browser's developer tools as a HAR file (a log of every request with its timings), went like this:
 
 | Seconds | What was happening |
-|---|---|
+| -------- | ---------------------------------------------------- |
 | 0 to 23 | Finding the site and planning the screen |
 | 23 to 51 | The user reading the plan |
 | 51 to 58 | Two short Claude turns after approval |
