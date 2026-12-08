@@ -2,6 +2,13 @@
 
 Measurements behind the lab note "Where the 46 seconds went" (8 Dec 2026). Taken by Claude in the lab chat, with one screen run by Rob.
 
+## How the evening went (Claude's account of the lab chat)
+
+1. The question was whether Tobler's hosted copy of OpenStreetMap (FlatGeobuf files in Cloudflare R2, served through Cloudflare; see Tobler's decisions of 7 Dec) could be queried much faster. Asked where a slow dense read spends its time, Rob guessed round trips: the reader fetches a file's header, then its spatial index, then the features, each request waiting on the one before.
+2. Claude profiled the reader (section 1) and DuckDB (section 2), and began a work package for the atlas and Tobler chats on moving the query next to the data. That plan was written before any real screen had been timed.
+3. Claude then found that its test query (every kind to 15 km) is one Tobler never makes, because each kind is read only to its own check's reach (`js/osmchecks.js`).
+4. Rob ran a real screen with the browser recording (section 3). It showed the OpenStreetMap read was 2.1 s of a 46 s screen, and the plan was dropped in favour of looking at the final model call.
+
 ## 1. Tobler's OpenStreetMap reader on its own
 
 `profile-a.mjs` runs Tobler's own reader (`pushpingeo/tobler/js/osmsnapshot.js`) in Node 22 against the live copy (UK release 2026-11-29), logging every HTTP request. It asks for **every kind** (all 14) within one square reaching 15 km either side of the site point. The square is built in WGS 84 degrees with a spherical approximation (111.32 km per degree of latitude, scaled by the cosine of latitude for longitude). **A real Tobler screen never makes this query**: each kind is read only as far out as its own check needs (`js/osmchecks.js`, 25 Nov), so buildings are read close to the site. Run from a cloud server outside the UK. Results: `reader-timings.jsonl`.
@@ -43,7 +50,7 @@ Rob screened "a proposed onshore wind farm at 55.68, -4.27 (Whitelee, south of G
 | 66.0 to 68.0 | Tobler's OpenStreetMap copy: 26 requests, 5.47 MB, 2.1 s of wall time; request median 225 ms (fastest 87 ms) |
 | 69.1 to 97.0 | the final model call: 27.9 s |
 
-**The final call:** `claude-haiku-5-5`, no tools, not streamed, `max_tokens` 16,000. Input 5,551 tokens plus 7,409 written to the prompt cache (about 13,000 in all). Output 6,550 tokens, of which 2,591 thinking. The reply was 10,721 characters: a 2,229-character summary, then an 8,492-character JSON block (13 flags, 10 data gaps, 3 "look for" suggestions). 6,550 tokens in 27.9 s is about 235 tokens a second.
+**The final call:** `claude-haiku-5-5`, no tools, not streamed, `max_tokens` 16,000. Input 5,551 tokens plus 7,409 written to the prompt cache (about 13,000 in all). Output 6,550 tokens, of which 2,591 thinking. The reply was 10,721 characters: a 2,229-character summary, then an 8,492-character JSON block (13 flags, 10 data gaps, 3 "look for" suggestions). Each flag has the fields what, concern, topic, evidence (evidence ids), why and next_step. 6,550 tokens in 27.9 s is about 235 tokens a second.
 
 **For comparison:** the fourth call read 22,264 tokens (883 new, 21,381 from the cache), wrote 199 and took 1.6 s.
 

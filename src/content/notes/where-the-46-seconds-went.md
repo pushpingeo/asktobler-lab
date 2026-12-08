@@ -14,6 +14,7 @@ evidence:
   - "pushpingeo/tobler/js/osmsnapshot.js"
   - "pushpingeo/tobler/js/osmchecks.js"
   - "pushpingeo/tobler/CLAUDE.md"
+  - "pushpingeo/tobler/docs/decisions.md#7 Dec 2026 (~15:00): the OpenStreetMap copy in runs: a longer wait, edge caching (from the 7 Dec digest)"
   - "pushpingeo/ai-living-world-atlas/osm/build.py"
   - "https://platform.claude.com/docs/en/about-claude/pricing"
 ---
@@ -60,7 +61,7 @@ This is one screen, from one connection. Whitelee's outline wasn't found, so Tob
 
 ## For the engineers
 
-- **Time the whole path before optimising a part.** A HAR from the user's browser, grouped by source with overlapping requests counted once, overturned a plan in twenty minutes.
+- **Time the whole path before optimising a part.** A HAR from the user's browser, grouped by source with overlapping requests counted once, overturned a plan that had been written before a real screen was timed.
 - **Test with the product's real query.** Asking for every kind to one distance produced a convincing 13% that no screen would hit.
 - **Check a faster path gives the same answer.** DuckDB on the GeoParquet copy and Tobler's reader returned the same 8,290 non-building features at Almondvale in Livingston, id for id, once one way stored twice was counted once.
 - **Mind one-off cache writes.** The final call writes 7,409 tokens to the prompt cache at 1.25 times the price of ordinary input. Unless another screen reuses them within five minutes, that is a small loss on every run.
