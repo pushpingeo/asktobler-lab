@@ -11,7 +11,7 @@ const { notes } = Astro.props;
   <ol class="notes">
     {notes.map((n) => (
       <li>
-        <p class="meta ui"><time datetime={n.data.date.toISOString()}>{formatDate(n.data.date)}</time>, {n.data.kind} <AiBadge /></p>
+        <p class="meta ui"><time datetime={n.data.date.toISOString()}>{formatDate(n.data.date)}</time>, {n.data.kind} <AiBadge label={`Written by ${n.data.model}`} /></p>
         <h3><a href={`/notes/${n.id}`}>{n.data.title}</a></h3>
         <p class="summary">{n.data.summary}</p>
       </li>

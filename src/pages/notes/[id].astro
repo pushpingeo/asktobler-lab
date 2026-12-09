@@ -34,7 +34,7 @@ const d = note.data;
       </p>
     )}
     <header>
-      <p class="meta ui"><AiBadge /> <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>, {d.kind}</p>
+      <p class="meta ui"><AiBadge label={`Written by ${d.model}`} /> <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>, {d.kind}</p>
       <h1>{d.title}</h1>
       {d.seed && (
         <aside class="seed" aria-label="The brief for this note">

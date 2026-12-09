@@ -45,6 +45,11 @@ content:
         label: The brief (your words)
         type: text
         description: Optional. A sentence or two, in your own words, on the point of the note. Shown under the title as "The brief". Argue the other side pushes back on it.
+      - name: model
+        label: Written by (model)
+        type: string
+        default: Claude
+        description: The AI model that wrote the note, shown on its label, e.g. Claude, ChatGPT, or a local model's name.
       - name: kind
         label: Kind
         type: select

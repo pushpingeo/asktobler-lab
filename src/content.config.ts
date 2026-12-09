@@ -11,6 +11,8 @@ const notes = defineCollection({
     // Rob's own words: the point of the note, as he'd put it to Claude. Optional.
     seed: z.string().optional(),
     kind: z.enum(["experiment", "essay", "field note"]),
+    // The model that wrote the note, shown on its AI label ("Written by <model>").
+    model: z.string().default("Claude"),
     // Name of a map in src/maps (without .svg) to lead the piece.
     map: z.string().optional(),
     mapCaption: z.string().optional(),
