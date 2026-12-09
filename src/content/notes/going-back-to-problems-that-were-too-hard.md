@@ -28,9 +28,9 @@ evidence:
   - https://github.com/pushpingeo/simops-radar/actions/workflows/daily-update.yml
 discuss: true
 ---
-In 2019 an offshore survey was caught out by a clash with another operator's work nearby. Two jobs in the same patch of sea at the same time is known in the industry as simultaneous operations (SIMOPS). That time it was only an inconvenience. But a seismic vessel can cost maybe $250,000 a day and a rig $500,000, so a clash doesn't have to last long to be expensive.
+In 2019 an offshore survey was caught out by a clash in operations. Two jobs in the same patch of sea at the same time is known in the industry as simultaneous operations (SIMOPS). That time it was only an inconvenience. But a seismic vessel can cost maybe $250,000 a day and a rig $500,000, so a clash doesn't have to last long to be expensive.
 
-Nearly every survey, rig, well intervention and pipeline job on the UK shelf needs an environmental consent from the Offshore Petroleum Regulator for Environment and Decommissioning (OPRED). OPRED publishes them all. The trouble is the form they come in: one spreadsheet a year, with no map, no direct download link, and a licence block number standing in for a location. It was one of multiple streams of information and it was awkward to use.
+Nearly every survey, rig, well intervention and pipeline jobs on the UK shelf needs an environmental consent from the Offshore Petroleum Regulator for Environment and Decommissioning (OPRED). OPRED publishes them all. The trouble is the form they come in: one spreadsheet a year, with no map, no direct download link, and a licence block number standing in for a location. It was one of multiple streams of information and it was awkward to use.
 
 ## What was built
 
