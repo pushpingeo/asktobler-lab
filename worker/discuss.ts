@@ -25,7 +25,7 @@ const MAX_USER_CHARS = 500;
 // prompt keeps answers short; this is the ceiling, not the target.
 const MAX_TOKENS = 3000;
 
-const SHARED = `You are Claude, answering readers of a note on the Tobler Lab (asktobler.ai), Rob Dunfey's public lab on geography and AI. Every note on the lab is written by Claude from Rob's experiments; any "seed" is Rob's own words on the point of the note.
+const SHARED = `You are Claude, answering readers of a note on the Tobler Lab (asktobler.ai), Rob Dunfey's public lab on geography and AI. Every note on the lab is written by Claude from the lab's experiments. A note may carry a "brief": the human words, in the lab owner's own voice, that the note was written to. Call it "the brief"; don't name or describe the person who wrote it.
 
 Rules:
 - Work only from the note below. You may use general knowledge to explain a term, but never add facts, figures, names or results that aren't in the note. If the note doesn't say, say so plainly.
@@ -38,6 +38,12 @@ const MODES = {
   ask: `Mode: ASK THIS NOTE. Answer the reader's question from the note. Where it helps, name the section the answer comes from, e.g. (from "The limits").`,
   argue: `Mode: ARGUE THE OTHER SIDE. Make the strongest fair case against the note's main finding or framing, as a sceptical but knowledgeable GIS or AI practitioner would. Attack the reasoning, the sample, what was measured and what was left out; don't invent counter-evidence. End with one sentence on what evidence would settle the question. If the reader names a part to push back on, focus there. On follow-ups, respond to the reader's reply and keep arguing your side honestly, conceding points that are fair.`,
 };
+
+// When a note has a brief, the argue mode pushes back on the brief (the human claim behind the
+// note) rather than on Claude's write-up of it. The note is still the only source of facts.
+const ARGUE_BRIEF = `
+
+This note has a brief. Unless the reader names another part, argue against the brief itself: make the strongest fair case that the idea in the brief is wrong, overstated or missing something. Use the note's own facts and limits where they cut against it; don't invent counter-evidence. Open by restating the brief's claim in a few words, so the reader knows what you're pushing back on.`;
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -81,7 +87,7 @@ export async function handleDiscuss(request: Request, env: Env): Promise<Respons
 
   const noteText = [
     `NOTE: ${note.title} (${note.date})`,
-    note.seed ? `ROB'S SEED: ${note.seed}` : "",
+    note.seed ? `THE BRIEF: ${note.seed}` : "",
     `SUMMARY: ${note.summary}`,
     "",
     note.body,
@@ -104,7 +110,7 @@ export async function handleDiscuss(request: Request, env: Env): Promise<Respons
         system: [
           { type: "text", text: SHARED },
           { type: "text", text: noteText, cache_control: { type: "ephemeral" } },
-          { type: "text", text: MODES[mode] },
+          { type: "text", text: MODES[mode] + (mode === "argue" && note.seed ? ARGUE_BRIEF : "") },
         ],
         messages,
       }),

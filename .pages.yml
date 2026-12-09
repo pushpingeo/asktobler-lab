@@ -42,9 +42,9 @@ content:
         required: true
         description: One or two sentences. Used under the title, in lists, RSS and link previews.
       - name: seed
-        label: Seed (your words)
+        label: The brief (your words)
         type: text
-        description: Optional. A sentence or two, in your own words, on the point of the note. Shown under the title as yours, not Claude's.
+        description: Optional. A sentence or two, in your own words, on the point of the note. Shown under the title as "The brief". Argue the other side pushes back on it.
       - name: kind
         label: Kind
         type: select
