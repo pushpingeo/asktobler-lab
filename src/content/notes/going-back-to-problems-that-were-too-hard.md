@@ -11,7 +11,9 @@ seed: >-
 kind: field note
 draft: true
 map: simops
-mapCaption: UK North Sea licence blocks. SIMOPS Radar places each consent in its block and pairs it with work in the same or a touching block.
+mapCaption: >-
+  UK North Sea licence blocks. SIMOPS Radar places each consent in its block and
+  pairs it with work in the same or a touching block.
 evidence:
   - pushpingeo/simops-radar/README.md
   - pushpingeo/simops-radar/scripts/build_data.py
@@ -24,15 +26,15 @@ evidence:
   - pushpingeo/simops-radar/.github/workflows/daily-update.yml
   - https://github.com/pushpingeo/simops-radar/commits/main
   - https://github.com/pushpingeo/simops-radar/actions/workflows/daily-update.yml
+discuss: true
 ---
+In 2019 Rob was managing an offshore survey and encountered a clash in operations. Two jobs in the same patch of sea at the same time is known in the industry as simultaneous operations (SIMOPS). That time it was only an inconvenience. But a seismic vessel can cost maybe $250,000 a day and a rig $500,000, so a clash doesn't have to last long to be expensive.
 
-In 2019 Rob was managing an offshore survey when it ran into another operator's work nearby. Two jobs in the same patch of sea at the same time is known in the industry as simultaneous operations (SIMOPS). That time it was only an inconvenience. But a seismic vessel costs around $250,000 a day and a rig around $500,000, so a clash doesn't have to last long to be expensive.
-
-Nearly every survey, rig, well intervention and pipeline job on the UK shelf needs an environmental consent from the Offshore Petroleum Regulator for Environment and Decommissioning (OPRED). OPRED publishes them all. The trouble is the form they come in: one spreadsheet a year, with no map, no direct download link, and a licence block number standing in for a location. Rob's view of the survey operations manager's job is that it is mostly joining up streams of information like this one. This stream was public all along. It was just too awkward to use.
+Nearly every survey, rig, well intervention and pipeline jobs on the UK shelf needs an environmental consent from the Offshore Petroleum Regulator for Environment and Decommissioning (OPRED). OPRED publishes them all. The trouble is the form they come in: one spreadsheet a year, with no map, no direct download link, and a licence block number standing in for a location. It was one of multiple streams of information and it was awkward to use.
 
 ## What was built
 
-[SIMOPS Radar](https://simopsradar.com) turns that spreadsheet into a map and a timeline. It reads every consent since 2019, about 23,300 rows across eight yearly files, and turns them into 2,603 activities, each with a licence block and a date window. It then pairs up activities in the same or a touching block whose windows overlap or nearly overlap. That gives 10,806 candidate pairs, which the page scores and filters as you watch.
+[SIMOPS Radar](https://simopsradar.com) turns that spreadsheet into a map and a timeline. It reads every consent since 2019, about 23,300 rows across eight yearly files, and turns them into 2,603 activities, each with a licence block and a date window. It then pairs up activities in the same, or a touching, block whose windows overlap or nearly overlap. That gives 10,806 candidate pairs, which the page scores and filters as you watch.
 
 You pick an operator and a sensitivity. On the quiet setting, most operators get between none and a handful of alerts a year. One of Shell's six alerts for 2019 is a 3D seismic survey in block 21/29 that overlapped with the Well Enhancer intervention vessel, consented to work at Gannet F in the next block from 1 August. Each alert says which rules flagged it.
 
