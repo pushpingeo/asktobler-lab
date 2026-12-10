@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 556" role="img" aria-labelledby="t d">
+  <title id="t">How the atlas is built</title>
+  <desc id="d">Five steps from seed catalogues to a published index, with a nightly check that feeds back into each layer's score.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#31414e"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#e69f43"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; fill: #31414e; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 13px; fill: #5c6670; }
+    .n { font-size: 16px; font-weight: 700; fill: #e69f43; }
+    .box { fill: #f5f6f7; stroke: #e2e5e8; stroke-width: 1.5; }
+    .loop { fill: #fff; stroke: #e69f43; stroke-width: 2; }
+    .ln { stroke: #31414e; stroke-width: 1.8; fill: none; }
+    .lo { stroke: #e69f43; stroke-width: 2; fill: none; }
+  </style>
+  <rect width="640" height="556" fill="#fff"/>
+
+  <rect class="box" x="16" y="16" width="410" height="84" rx="8"/>
+  <text class="n" x="34" y="46">1</text><text class="h" x="56" y="46">Seeds</text>
+  <text class="s" x="56" y="68">About 43,600 public catalogues from the Dateno</text>
+  <text class="s" x="56" y="86">data portals registry (CC BY 4.0)</text>
+  <path class="ln" d="M221 100V122" marker-end="url(#a)"/>
+
+  <rect class="box" x="16" y="124" width="410" height="84" rx="8"/>
+  <text class="n" x="34" y="154">2</text><text class="h" x="56" y="154">Crawl</text>
+  <text class="s" x="56" y="176">Every layer of every public service: ArcGIS REST,</text>
+  <text class="s" x="56" y="194">WMS, WFS, WMTS, OGC API, plus download-only sources</text>
+  <path class="ln" d="M221 208V230" marker-end="url(#a)"/>
+
+  <rect class="box" x="16" y="232" width="410" height="84" rx="8"/>
+  <text class="n" x="34" y="262">3</text><text class="h" x="56" y="262">Score, 0 to 100</text>
+  <text class="s" x="56" y="284">Publisher 30, metadata 40, works 20, licence 10.</text>
+  <text class="s" x="56" y="302">Passes at 60, and only with a real description</text>
+  <path class="ln" d="M221 316V338" marker-end="url(#a)"/>
+
+  <rect class="box" x="16" y="340" width="410" height="84" rx="8"/>
+  <text class="n" x="34" y="370">4</text><text class="h" x="56" y="370">Tag with AI</text>
+  <text class="s" x="56" y="392">Claude Haiku adds themes and concepts, kept in</text>
+  <text class="s" x="56" y="410">labelled fields apart from the publisher's own text</text>
+  <path class="ln" d="M221 424V446" marker-end="url(#a)"/>
+
+  <rect class="box" x="16" y="448" width="410" height="92" rx="8" style="stroke:#31414e"/>
+  <text class="n" x="34" y="478">5</text><text class="h" x="56" y="478">Publish</text>
+  <text class="s" x="56" y="500">About 265,000 datasets and 578,000 endpoints</text>
+  <text class="s" x="56" y="518">Map viewer, MCP server for agents, GeoParquet</text>
+
+  <rect class="loop" x="458" y="190" width="166" height="268" rx="8"/>
+  <text class="h" x="474" y="218">Every night</text>
+  <text class="s" x="474" y="244">Up to 45,000 services,</text>
+  <text class="s" x="474" y="262">each asked for one</text>
+  <text class="s" x="474" y="280">small piece of data</text>
+  <text class="s" x="474" y="312">Retired after three</text>
+  <text class="s" x="474" y="330">failed checks over</text>
+  <text class="s" x="474" y="348">14 days or more</text>
+  <text class="s" x="474" y="380">Changed publisher</text>
+  <text class="s" x="474" y="398">text is re-tagged</text>
+  <text class="s" x="474" y="430">Hand-picked records</text>
+  <text class="s" x="474" y="448">are never retired</text>
+
+  <path class="lo" d="M426 494H541V462" marker-end="url(#o)"/>
+  <path class="lo" d="M458 274H430" marker-end="url(#o)"/>
+</svg>
