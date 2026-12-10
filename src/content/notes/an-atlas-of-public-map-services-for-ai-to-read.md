@@ -1,6 +1,6 @@
 ---
 title: An atlas of public map services for AI to read
-date: 2026-12-10
+date: 2026-11-25
 summary: >-
   Getting someone else's data into a GIS still means finding the service,
   working out its address, checking it works and reading the licence. The AI
