@@ -3,7 +3,7 @@ title: Rebuilding site screening with AI as the interface
 date: 2026-12-10
 summary: >-
   Tobler asks what happens to the GIS analyst's job when you can describe a site in
-  plain words and get a screen back in about a minute and a half. Building it pushed
+  plain words and get a screen back in a minute or two. Building it pushed
   almost every step back into classic GIS operations run by code, and left the model
   two jobs: understanding the request and judging what matters.
 kind: essay
@@ -19,12 +19,18 @@ evidence:
   - "pushpingeo/tobler/docs/decisions.md#3 Dec 2026 (afternoon, later): invariant 11, grid labels follow the run's CRS (Rob: \"make the change\")"
   - "pushpingeo/tobler/docs/decisions-archive.md#20 Nov 2026 (late night, later): datum transformations simple and largely hidden (Rob)"
   - "pushpingeo/tobler/docs/decisions-archive.md#20 Nov (night): datum transformations chosen from the EPSG registry, by where the site is (Rob: \"yes please\")"
+  - "pushpingeo/tobler/docs/decisions.md#6 Dec 2026 (~12:30): ChatGPT shows the map; the map 1.4 hides earlier sites when drawing"
+  - "pushpingeo/tobler/docs/decisions.md#4 Dec 2026 (evening): one \"Play with voice\" button"
+  - "pushpingeo/tobler/docs/decisions.md#5 Dec 2026 (~20:40): keys for four testers (Rob, 20:33)"
+  - "pushpingeo/tobler/docs/decisions.md#5 Dec 2026 (~21:15): two more tester keys; the contact address (Rob, 21:07)"
+  - "pushpingeo/asktobler-lab/src/content/notes/my-first-screening-skill-made-the-model-worse.md"
+  - "pushpingeo/asktobler-lab/src/content/notes/the-map-was-right-the-labels-werent.md"
   - /images/notes/tobler-checks-then-analyst.jpg
   - /images/notes/tobler-not-checked.jpg
   - /images/notes/tobler-map-sheet.jpg
   - /images/notes/tobler-model-in-classic-gis.svg
 ---
-Type "Screen a 10 km² area 6 km south-east of Gifford, East Lothian, for the proposed Newlands Hill wind farm" into [Tobler](https://asktobler.com) and once you've agreed the plan, about a minute and a half later there is a constraints screen: 51 checks against public data, sites of special scientific interest, scheduled monuments and ancient woodland flagged on or beside the site, a report with maps, and a list of what couldn't be checked and who to ask instead.
+Type "Screen a 10 km² area 6 km south-east of Gifford, East Lothian, for the proposed Newlands Hill wind farm" into [Tobler](https://asktobler.com) and once you've agreed the plan, a minute or two later there is a constraints screen: 51 checks against public data, sites of special scientific interest, scheduled monuments and ancient woodland flagged on or beside the site, a report with maps, and a list of what couldn't be checked and who to ask instead.
 
 Site screening is a common GIS job. Tobler exists to ask what AI does to that job. Does it replace the analyst, or make the analyst faster and better? The way to find out was to rebuild the workflow with a model as the front door and see where each piece ended up. Rob made the calls; Claude wrote most of the code.
 
