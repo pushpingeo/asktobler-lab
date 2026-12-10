@@ -20,7 +20,7 @@ evidence:
   - pushpingeo/ai-living-world-atlas/atlas/files.py
   - pushpingeo/ai-living-world-atlas/worker/src/index.js
   - pushpingeo/ai-living-world-atlas/runs/published.txt
-  - https://github.com/pushpingeo/ai-living-world-atlas/blob/results/liveness/REPORT.md
+  - https://github.com/pushpingeo/ai-living-world-atlas/blob/2a34d652b576b916f39c6e8a07799cd657315b4b/REPORT.md
   - https://github.com/pushpingeo/ai-living-world-atlas/commits/main
   - https://pushpingeo.github.io/ai-living-world-atlas/
 discuss: true
@@ -37,7 +37,7 @@ The starting point is the [Dateno data portals registry](https://github.com/comm
 
 Each layer then gets a score out of 100, in four parts anyone can see: who publishes it (30), how complete its metadata is (40), whether it works (20) and how clear its licence is (10). It passes at 60, and only if it has a description of 50 characters or more, on the view that a layer nobody has described can't be found or trusted. Claude Haiku then tags each dataset with themes and concepts from a fixed vocabulary. Those tags sit in their own labelled fields, so the publisher's text and the AI's reading of it are never mixed.
 
-The nightly check is what keeps it alive. Up to 45,000 services a night are each asked for one small piece of data. A service that fails three checks over 14 days or more is retired, and comes back if it answers again. This morning's report shows the check doing its job: 96.9% of 578,123 endpoints answered at their last check, under the 97% floor, so the run failed and said so, with several of the European Environment Agency's servers among the hosts that were down.
+The nightly check is what keeps it alive. Up to 45,000 services a night are each asked for one small piece of data. A service that fails three checks over 14 days or more is retired, and comes back if it answers again. The report for 10 December shows the check doing its job: 96.9% of 578,123 endpoints answered at their last check, under the 97% floor, so the run failed and said so, with several of the European Environment Agency's servers among the hosts that were down.
 
 ## Licences
 
