@@ -8,7 +8,7 @@ summary: >-
   GIS analyst.
 seed: How will AI impact the work of a GIS Analyst?
 kind: essay
-draft: true
+draft: false
 evidence:
   - "pushpingeo/tobler/README.md"
   - "pushpingeo/tobler/CLAUDE.md#Invariants"
