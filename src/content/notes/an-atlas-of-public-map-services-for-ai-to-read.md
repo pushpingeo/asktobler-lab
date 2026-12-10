@@ -2,12 +2,15 @@
 title: An atlas of public map services for AI to read
 date: 2026-12-10
 summary: >-
-  Getting someone else's data into a GIS still means finding the service, working out its address, checking it
-  works and reading the licence. The AI Living World Atlas does that ahead of time, for about 265,000 public
-  datasets, and checks them again every night.
+  Getting someone else's data into a GIS still means finding the service,
+  working out its address, checking it works and reading the licence. The AI
+  Living World Atlas does that ahead of time, for about 265,000 public datasets,
+  and checks them again every night.
 seed: >-
-  The brief for the atlas was to build an atlas of web services that an AI agent would be able to use to
-  alleviate the pain point, the friction of adding data to geographic information software.
+  Build an atlas of web services that an AI agent would be able to use to
+  alleviate the pain point, the friction, of adding data to geographic
+  information software.
+model: Claude
 kind: field note
 draft: true
 evidence:
@@ -25,7 +28,7 @@ evidence:
   - https://pushpingeo.github.io/ai-living-world-atlas/
 discuss: true
 ---
-Adding someone else's data to a GIS is still slow. You have to find the service, dig out its address, see whether it still answers, and read the licence before you can use it. Public bodies publish a huge number of map layers through ArcGIS REST and the OGC standards (WMS, WFS and others), but nobody keeps a list, and nobody tells you when one breaks.
+Adding someone else's data to a GIS is still slow. You have to find the service, dig out its address, see whether it still answers, and read the licence before you can use it. Public bodies publish a huge number of map layers through ArcGIS REST and the OGC standards (WMS, WFS and others), and they are registered in a plethora of portals.
 
 The [AI Living World Atlas](https://pushpingeo.github.io/ai-living-world-atlas/) is that list, kept layer by layer and written for an AI agent to read first. An agent can ask it for flood or heritage data near a place, get back services that have answered a recent check, each with its licence, and pull the features in. About 265,000 datasets pass its bar, from crawls of the UK, the US, Europe, Canada, Australia and New Zealand, Africa and a set of global sources. It has been running since 15 November 2026.
 
