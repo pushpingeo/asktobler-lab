@@ -78,7 +78,7 @@ Tobler's help pages are the clearest case. Each of the 13 pages lists what it wa
 
 On 8 December, after a cold review of the process itself, the decisions log was cut from 6,063 lines to about 2,900, with older entries moved unchanged to an archive and checked line by line. Keeping the record short enough for a new chat to use is also paperwork, and it is the kind a person puts off.
 
-## Merit in vibe coding
+## Merit or Shame in vibe coding?
 
 Linus Torvalds came round to it. In November 2025 he was [fairly positive about vibe coding as a way into computing, and not for production code](https://www.theregister.com/2025/11/18/linus_torvalds_vibe_coding). By October 2026, talking with Dirk Hohndel at Open Source Summit Europe in Prague, he said he had once thought AI was not very good and now really likes it, as ZDNET reported. He called vibe coding "[a wonderful way to find joy in programming](https://tech.yahoo.com/ai/articles/ai-things-m-bad-linus-175318414.html)" and said it helps newcomers do things they would otherwise struggle with. He uses AI for jobs outside his expertise: for a guitar pedal he did not want to write the interface in Java, the AI's attempt was poor, and he kept his own C version. He also warned about being very careful with anything serious and consequential. These words come from reports of the talk; the Linux Foundation's own recording is linked below this note.
 
