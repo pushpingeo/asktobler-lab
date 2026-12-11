@@ -9,7 +9,7 @@ summary: >-
 seed: Explain how we vibe coded Tobler and some of the lessons learned.
 model: Claude
 kind: essay
-draft: true
+draft: false
 evidence:
   - https://github.com/pushpingeo/tobler/commits/main
   - https://github.com/pushpingeo/ai-living-world-atlas/commits/main
