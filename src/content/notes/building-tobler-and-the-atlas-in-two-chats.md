@@ -39,10 +39,11 @@ watch:
       The Linux Foundation (Dirk Hohndel and Linus Torvalds, Open Source Summit
       Europe)
     url: https://www.youtube.com/watch?v=0PSA2LFFlvk
+    start: 1550
     why: >-
       Torvalds and Hohndel on where AI helps a programmer, including the jobs he
       is bad at, and where he would take care. The note's quotes come from
-      ZDNET's report of the same talk.
+      ZDNET's report of the same talk. The video opens at 25:50.
 discuss: true
 ---
 Tobler was built by describing what was wanted to Claude and reviewing what came back, in two Claude Desktop chats that never shared a conversation. One chat owned Tobler, the screening tool. The other owned the AI Living World Atlas, the index of public map services Tobler reads. Tobler's repository took 800 commits between 15 November and 10 December 2026. The Atlas's took 560, between 15 November and 9 December, and by the end it held about 267,000 public map datasets. It was great fun. Commits measure activity, not quality, so most of what follows is about what stopped that pace turning into a mess.
