@@ -5,7 +5,7 @@ summary: >-
   Tobler was built by talking to Claude in two Claude Desktop chats, one for
   Tobler and one for the Atlas it reads. This explains how the two were kept
   apart, what stopped the speed turning into a mess, and why Linus Torvalds's
-  remark about giving AI the jobs you're bad resonates.
+  remark about giving AI the jobs you're bad at resonates.
 seed: Explain how we vibe coded Tobler and some of the lessons learned.
 model: Claude
 kind: essay
