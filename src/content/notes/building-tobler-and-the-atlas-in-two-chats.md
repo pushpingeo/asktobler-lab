@@ -53,7 +53,7 @@ Tobler was built by describing what was wanted to Claude and reviewing what came
 
 Each chat had its own repository and neither edited the other's. Claude pushed straight to the main branch and logged each judgement call in a decisions file. The rules were few: ask before big or hard-to-undo choices, otherwise make a sensible call and say so; test properly, including in the browser, and say what wasn't tested; report API costs as they happen; and anything public must read as if a person wrote it. Rob's own calls show up in the log in short form, such as "build it all, in his order".
 
-A chat has no memory of the last one, so whatever has to carry over is written down. The Atlas keeps a handover file that a new chat reads first, updated at the end of every session. Tobler's `CLAUDE.md` tells a new chat which few files to read.
+A chat has no memory of the last one, so whatever has to carry over is written down. The Atlas keeps a handover file that a new chat reads first, updated at the end of every session. Tobler's `CLAUDE.md` tells a new chat which few files to read. Project docs and action lists were regularly refreshed and culled, with a self correcting rule to keep the length of the plan at 3000 words.
 
 ## The contract between the chats
 
@@ -83,11 +83,11 @@ Linus Torvalds spoke with Dirk Hohndel at Open Source Summit Europe in Prague on
 
 In November 2025 he was [fairly positive about vibe coding as a way into computing, and not for production code](https://www.theregister.com/2025/11/18/linus_torvalds_vibe_coding). By October 2026, ZDNET reported, he said he had once thought AI was not very good and now really likes using it. He called vibe coding "[a wonderful way to find joy in programming](https://tech.yahoo.com/ai/articles/ai-things-m-bad-linus-175318414.html)" and said it helps newcomers do things they would otherwise struggle with. He uses AI for jobs outside his expertise. His example was a guitar pedal: he did not want to write the interface in Java, the AI's attempt was poor, and he kept his own C version. He also warned about being very careful with anything serious and consequential.
 
-For Rob, vibe coding Tobler was a way back into programming, which is the way in Torvalds describes. His other point, that AI earns its keep on the jobs you are bad at, fits too. Rob's examples, from his years as a product engineer, are unit testing and documentation, and he says Claude excels at both. Here that meant handovers, decision logs, hash checks and the tests that fail when a page goes stale: jobs a busy engineer knows should be done and puts off. Torvalds's warning about serious work is the reason Tobler also has cold reviews and invariant tests.
+For Rob, vibe coding Tobler was a way back into programming, which is the 'way in' Torvalds describes. His other point, that AI earns its keep on the jobs you are bad at, fits too. Rob's examples, from his years as a product engineer, are unit testing and documentation, and he says Claude excels at both. Here that meant handovers, decision logs, hash checks and the tests that fail when a page goes stale: jobs a busy engineer knows should be done and puts off. Torvalds's warning about serious work is the reason Tobler also has cold reviews and invariant tests.
 
 ## The limits
 
-Commit counts say nothing about value. The reviewers were Claude agents, so they may share blind spots with the agent that did the work, and no record shows how many defects the reviews caught against how many they missed. The docs watch catches changes in the sources it lists and nothing else. Tobler is meant for environmental consultants, so Torvalds's caution about real and important work applies to it.
+Commit counts say nothing about value. The reviewers were Claude agents, so they may share blind spots with the agent that did the work, and no record shows how many defects the reviews caught against how many they missed. The docs watch catches changes in the sources it lists and nothing else. Tobler is meant for environmental consultants, so Torvalds's caution about real and important work applies to it. There are 20,000 lines of code behind Tobler, 20,000 lines of trust, unless someone with the software engineering skills (and time) can QC it.
 
 ## For the engineers
 
