@@ -1,13 +1,12 @@
 ---
-title: How Tobler was vibe coded
+title: Vibe coding Tobler
 date: 2026-12-11
 summary: >-
   Tobler was built by talking to Claude in two Claude Desktop chats, one for
   Tobler and one for the Atlas it reads. This explains how the two were kept
   apart, what stopped the speed turning into a mess, and why Linus Torvalds's
-  remark about giving AI the jobs you're bad at fits the documentation.
-seed: >-
-  The brief is vibe coding Tobler, great fun, and even better at the bits I'm poor at. I'm looking at you documentation.
+  remark about giving AI the jobs you're bad resonates.
+seed: Explain how we vibe coded Tobler and some of the lessons learned.
 model: Claude
 kind: essay
 draft: true
@@ -23,7 +22,9 @@ evidence:
   - pushpingeo/tobler/docs/decisions.md#2 Dec 2026 (afternoon)
   - pushpingeo/tobler/docs/decisions.md#4 Dec 2026 (afternoon, late)
   - pushpingeo/tobler/docs/decisions.md#8 Dec 2026 (~18:45)
-  - pushpingeo/ai-living-world-atlas/docs/decisions.md#Handover history (moved from the handover, 29 Nov)
+  - >-
+    pushpingeo/ai-living-world-atlas/docs/decisions.md#Handover history (moved
+    from the handover, 29 Nov)
   - pushpingeo/tobler/scripts/docs-watch.mjs
   - pushpingeo/tobler/test/invariants.test.mjs
   - /images/notes/two-chats.svg
@@ -31,10 +32,18 @@ evidence:
   - https://tech.yahoo.com/ai/articles/ai-things-m-bad-linus-175318414.html
   - https://www.theregister.com/2025/11/18/linus_torvalds_vibe_coding
 watch:
-  - title: "Keynote: Linus Torvalds, Creator of Linux... - Dirk Hohndel, Ericsson & Linus Torvalds, Linux & Git"
-    channel: The Linux Foundation (Dirk Hohndel and Linus Torvalds, Open Source Summit Europe)
+  - title: >-
+      Keynote: Linus Torvalds, Creator of Linux... - Dirk Hohndel, Ericsson &
+      Linus Torvalds, Linux & Git
+    channel: >-
+      The Linux Foundation (Dirk Hohndel and Linus Torvalds, Open Source Summit
+      Europe)
     url: https://www.youtube.com/watch?v=0PSA2LFFlvk
-    why: Torvalds and Hohndel on where AI helps a programmer, including the jobs he is bad at, and where he would take care. The note's quotes come from ZDNET's report of the same talk.
+    why: >-
+      Torvalds and Hohndel on where AI helps a programmer, including the jobs he
+      is bad at, and where he would take care. The note's quotes come from
+      ZDNET's report of the same talk.
+discuss: true
 ---
 Tobler was built by describing what was wanted to Claude and reviewing what came back, in two Claude Desktop chats that never shared a conversation. One chat owned Tobler, the screening tool. The other owned the AI Living World Atlas, the index of public map services Tobler reads. Tobler's repository took 800 commits between 15 November and 10 December 2026. The Atlas's took 560, between 15 November and 9 December, and by the end it held about 267,000 public map datasets. It was great fun. Commits measure activity, not quality, so most of what follows is about what stopped that pace turning into a mess.
 
