@@ -66,7 +66,7 @@ This note and the brief aren't affiliated with or endorsed by ISO, IOGP or OGC, 
 ## For the engineers
 
 - **Standing instructions carry rules; skills carry judgement.** A rule the code must keep goes where the agent reads it on every task, with a test. A skill is for how to decide and explain.
-- **Write invariants as allow-lists.** Tobler's measuring test lists what may be called outside the owner; the reviewer found a deny-list would both miss calls and raise false alarms.
+- **Write invariants as allow-lists where you can.** Tobler's measuring test refuses a list of named measuring functions outside the owner; the architect reviewer recommended listing what is allowed instead, because a refused list misses what nobody thought of. Tobler hasn't made that change yet.
 - **Ask the model to say what it proved and what it assumed.** Most of Tobler's errors were claims that had never been measured, including a reviewer's "about 0.3%".
 
 ## Worth knowing: the unit of decision

@@ -78,7 +78,7 @@ This note and the lab aren't affiliated with or endorsed by ISO or IOGP, and not
 
 - **Name the standard, not the tool, in a rule.** "Geodesic (turf)" was satisfied by every spherical call. "Agrees with an independent implementation to 1 mm" can be tested.
 - **Test against someone else's code.** Fixtures from pyproj and OS's published points found what self-consistent tests couldn't.
-- **Allow-lists beat deny-lists for an invariant test.** The measuring test lists the Turf functions allowed outside `measure.js`; the reviewer found a deny-list would both miss calls and raise false alarms.
+- **An invariant test is only as good as its list.** Tobler's measuring test refuses named Turf measuring functions and Earth-radius numbers outside `measure.js`. The architect reviewer recommended the reverse, listing what may be called, because a list of what's refused misses whatever nobody thought of. That change hasn't been made yet.
 - **The model's defaults come from libraries.** PROJ's per-point choice is the right default for a library. A product needs a decision about the unit, here the layer, written down before the code.
 
 ## Worth knowing: invariant tests

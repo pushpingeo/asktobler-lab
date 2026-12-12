@@ -45,8 +45,9 @@ per coordinate. Decide it yourself.
 Write each as a rule about a standard, not a tool ("on the WGS 84 ellipsoid", never "geodesic (library)").
 1. **One owner chooses transformations; one applies them.** Test: no other file holds datum parameters or names an
    operation (approved practice rows by EPSG code are the only exception, and they live in data).
-2. **One owner measures.** Test, as an allow-list: outside that module only named topology functions are called, and
-   no Earth radius or km-per-degree number appears.
+2. **One owner measures.** Test, as an allow-list if you can: outside that module only named topology functions are
+   called, and no Earth radius or km-per-degree number appears. (Tobler's own test is still a list of refused
+   functions; a list of allowed ones catches what nobody thought to refuse.)
 3. **One owner fetches features.** Test: no other file calls the fetch, so nothing keeps a server-shifted copy beside
    one you shifted.
 4. **The model never does coordinate maths.** Test: tool inputs and summaries the model reads carry no coordinate
