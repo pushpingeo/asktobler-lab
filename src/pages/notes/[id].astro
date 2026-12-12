@@ -6,6 +6,7 @@ import EditLink from "../../components/EditLink.astro";
 import Watch from "../../components/Watch.astro";
 import Discuss from "../../components/Discuss.astro";
 import AiBadge from "../../components/AiBadge.astro";
+import CodeCopy from "../../components/CodeCopy.astro";
 import { SITE } from "../../site.config";
 import { getAllNotes, getPublishedNotes, formatDate } from "../../lib/notes";
 
@@ -51,6 +52,7 @@ const d = note.data;
       </figure>
     )}
     <div class="prose"><Content /></div>
+    <CodeCopy />
     <Watch videos={d.watch} />
     {d.discuss && <Discuss id={note.id} title={d.title} />}
     {d.linkedin && <p class="origin ui">First published on LinkedIn on {formatDate(d.date)}. <a href={d.linkedin}>See the original and its comments</a>.</p>}

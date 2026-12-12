@@ -80,6 +80,15 @@ p { margin: 0 0 1em; }
 .prose li::marker { color: var(--orange); }
 .prose blockquote { margin: 1.8rem 0; padding-left: 1.2rem; border-left: 4px solid var(--orange); font-size: 1.25rem; font-weight: 600; }
 .prose code { font-size: 0.88em; background: var(--tint); padding: 0.08em 0.3em; border-radius: 4px; }
+/* Code blocks and prompts: a light card with a header bar (copy button added by CodeCopy.astro). */
+.prose pre { margin: 1.8rem 0; padding: 1.1rem 1.25rem; background: var(--tint) !important; color: var(--ink) !important; border: 1px solid var(--rule); border-radius: 10px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+.prose pre code { background: none; padding: 0; font-size: inherit; }
+.code-card { margin: 1.8rem 0; border: 1px solid var(--rule); border-left: 4px solid var(--orange); border-radius: 10px; background: var(--tint); overflow: hidden; }
+.code-card pre { margin: 0; border: 0; border-radius: 0; }
+.code-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.45rem 0.6rem 0.45rem 1.25rem; border-bottom: 1px solid var(--rule); background: #fff; color: var(--ink-soft); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.code-copy { font: inherit; font-size: 0.82rem; letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 0.3rem 0.8rem; cursor: pointer; min-height: 2rem; }
+.code-copy:hover { border-color: var(--orange); }
+.code-copy.is-done { border-color: var(--orange); background: var(--orange); color: var(--ink); }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
 /* Tables in notes */
 .prose table { width: 100%; border-collapse: collapse; margin: 1.8rem 0; font-size: 0.98rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
@@ -95,3 +104,5 @@ p { margin: 0 0 1em; }
 
 /* Images in articles */
 .prose img { display: block; max-width: 100%; height: auto; border-radius: 10px; margin: 1.8rem 0; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

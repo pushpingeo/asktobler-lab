@@ -48,13 +48,8 @@ Tobler uses three reviewers, each started fresh with no history: an architect, a
 
 The brief ends with a kickoff prompt. This is it:
 
-```
-Read docs/geodesy.md before writing any code that reads, transforms, measures or shows a coordinate. Use its words.
-The decisions in section 2 are fixed: if one doesn't fit something you find, stop and ask me rather than choosing.
-Never do coordinate maths yourself or in a prompt; write code that calls the owners named in section 3, and add a test
-for each owner before moving any call site to it. Prove each computation against an independent implementation
-(section 4) before relying on it, and tell me what you proved and what you only assumed. Record how every position
-was reached (section 5). When you're unsure whether something works point by point or for a whole dataset, ask.
+```text
+Read docs/geodesy.md before writing any code that reads, transforms, measures or shows a coordinate. Use its words. The decisions in section 2 are fixed: if one doesn't fit something you find, stop and ask me rather than choosing. Never do coordinate maths yourself or in a prompt; write code that calls the owners named in section 3, and add a test for each owner before moving any call site to it. Prove each computation against an independent implementation (section 4) before relying on it, and tell me what you proved and what you only assumed. Record how every position was reached (section 5). When you're unsure whether something works point by point or for a whole dataset, ask.
 ```
 
 ## The limits

@@ -1,0 +1,47 @@
+---
+// Gives every code block in a note a header bar with a copy button.
+// Plain-text blocks are labelled "Prompt" (that's what they are in these notes); others show their language.
+---
+<script>
+  function label(lang: string | null) {
+    if (!lang || lang === "plaintext" || lang === "text" || lang === "txt") return "Prompt";
+    return lang;
+  }
+  for (const pre of document.querySelectorAll<HTMLPreElement>(".prose pre")) {
+    if (pre.parentElement?.classList.contains("code-card")) continue;
+    const card = document.createElement("div");
+    card.className = "code-card";
+    const bar = document.createElement("div");
+    bar.className = "code-bar ui";
+    const name = document.createElement("span");
+    name.textContent = label(pre.dataset.language ?? null);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "code-copy";
+    btn.textContent = "Copy";
+    btn.setAttribute("aria-label", "Copy to clipboard");
+    const status = document.createElement("span");
+    status.className = "visually-hidden";
+    status.setAttribute("role", "status");
+    btn.addEventListener("click", async () => {
+      const text = (pre.querySelector("code") ?? pre).textContent?.trimEnd() ?? "";
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch {
+        // Fallback for browsers without the async clipboard API (or non-secure contexts).
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch {}
+        ta.remove();
+      }
+      btn.textContent = ok ? "Copied" : "Press Ctrl+C";
+      status.textContent = ok ? "Copied to clipboard" : "Copy failed";
+      btn.classList.toggle("is-done", ok);
+      if (!ok) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s?.removeAllRanges(); s?.addRange(r); }
+      setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("is-done"); status.textContent = ""; }, 2000);
+    });
+    bar.append(name, btn, status);
+    pre.replaceWith(card);
+    card.append(bar, pre);
+  }
+</script>
