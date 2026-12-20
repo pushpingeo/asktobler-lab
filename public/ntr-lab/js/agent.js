@@ -84,7 +84,7 @@ export function prepareData({ catalogue, site, footprintKm, osm, gbif, wikidata,
   return { catalogue, osmSummary, species, places };
 }
 
-function runTool(name, input, data) {
+export function runTool(name, input, data) {
   const { catalogue, osmSummary, species, places } = data;
   if (name === "list_concepts") {
     return Object.entries(catalogue.concepts).map(([id, c]) => ({
@@ -118,7 +118,7 @@ function runTool(name, input, data) {
 
 // Earlier turns are sent back without thinking (signed to the old system prompt) and without
 // web search payloads (large, and citations point into them). The trace keeps everything.
-function compact(history) {
+export function compact(history) {
   return history.map((m, i) => {
     if (m.role !== "assistant" || i === history.length - 1) return m;
     const content = m.content

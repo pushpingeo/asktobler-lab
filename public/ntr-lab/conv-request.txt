@@ -1,0 +1,3 @@
+# Arguments for scripts/run-conv-eval.mjs. Changing this file on a push starts .github/workflows/conv-eval.yml.
+# Smoke run, 20 Dec 2026: a refinancing (Bujagali 2), a plant with a 40 km pipeline (Riau), a plain new solar farm (Mocuba).
+--label=smoke --arms=A,B,C,D,E --repeats=1 --sites=39102,39879,36787

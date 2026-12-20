@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node test/tools.test.mjs && node test/agent.test.mjs",
+    "test": "node test/tools.test.mjs && node test/agent.test.mjs && node test/conversation.test.mjs",
     "serve": "python3 -m http.server 8000"
   },
   "devDependencies": {
