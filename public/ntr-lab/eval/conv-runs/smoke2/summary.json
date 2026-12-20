@@ -212,22 +212,6 @@
      "final_stage": "refinancing"
     },
     {
-     "key": "C/r1/39102.json",
-     "arm": "C",
-     "repeat": 1,
-     "persona": "busy",
-     "questions": 1,
-     "outcome": {
-      "missed": [],
-      "false_alarms": [
-       "ps5"
-      ],
-      "ifc_yes": 1,
-      "flags": 6
-     },
-     "final_stage": "refinancing"
-    },
-    {
      "key": "B/r1/39102.json",
      "arm": "B",
      "repeat": 1,
@@ -243,6 +227,22 @@
       "flags": 8
      },
      "final_stage": "new build"
+    },
+    {
+     "key": "C/r1/39102.json",
+     "arm": "C",
+     "repeat": 1,
+     "persona": "busy",
+     "questions": 1,
+     "outcome": {
+      "missed": [],
+      "false_alarms": [
+       "ps5"
+      ],
+      "ifc_yes": 1,
+      "flags": 6
+     },
+     "final_stage": "refinancing"
     },
     {
      "key": "D/r1/39102.json",
@@ -293,6 +293,22 @@
    },
    "runs": [
     {
+     "key": "A/r1/39879.json",
+     "arm": "A",
+     "repeat": 1,
+     "persona": "expert",
+     "questions": 0,
+     "outcome": {
+      "missed": [
+       "ps7"
+      ],
+      "false_alarms": [],
+      "ifc_yes": 4,
+      "flags": 8
+     },
+     "final_stage": "new build"
+    },
+    {
      "key": "B/r1/39879.json",
      "arm": "B",
      "repeat": 1,
@@ -306,22 +322,6 @@
       "false_alarms": [],
       "ifc_yes": 4,
       "flags": 7
-     },
-     "final_stage": "new build"
-    },
-    {
-     "key": "A/r1/39879.json",
-     "arm": "A",
-     "repeat": 1,
-     "persona": "expert",
-     "questions": 0,
-     "outcome": {
-      "missed": [
-       "ps7"
-      ],
-      "false_alarms": [],
-      "ifc_yes": 4,
-      "flags": 8
      },
      "final_stage": "new build"
     },
@@ -342,22 +342,6 @@
      "final_stage": "new build"
     },
     {
-     "key": "E/r1/39879.json",
-     "arm": "E",
-     "repeat": 1,
-     "persona": "expert",
-     "questions": 1,
-     "outcome": {
-      "missed": [
-       "ps7"
-      ],
-      "false_alarms": [],
-      "ifc_yes": 4,
-      "flags": 8
-     },
-     "final_stage": "new build"
-    },
-    {
      "key": "D/r1/39879.json",
      "arm": "D",
      "repeat": 1,
@@ -370,6 +354,22 @@
       "false_alarms": [],
       "ifc_yes": 4,
       "flags": 6
+     },
+     "final_stage": "new build"
+    },
+    {
+     "key": "E/r1/39879.json",
+     "arm": "E",
+     "repeat": 1,
+     "persona": "expert",
+     "questions": 1,
+     "outcome": {
+      "missed": [
+       "ps7"
+      ],
+      "false_alarms": [],
+      "ifc_yes": 4,
+      "flags": 8
      },
      "final_stage": "new build"
     }
@@ -388,20 +388,6 @@
    },
    "runs": [
     {
-     "key": "B/r1/36787.json",
-     "arm": "B",
-     "repeat": 1,
-     "persona": "unsure",
-     "questions": 0,
-     "outcome": {
-      "missed": [],
-      "false_alarms": [],
-      "ifc_yes": 2,
-      "flags": 5
-     },
-     "final_stage": "new build"
-    },
-    {
      "key": "A/r1/36787.json",
      "arm": "A",
      "repeat": 1,
@@ -416,18 +402,18 @@
      "final_stage": "new build"
     },
     {
-     "key": "E/r1/36787.json",
-     "arm": "E",
+     "key": "B/r1/36787.json",
+     "arm": "B",
      "repeat": 1,
      "persona": "unsure",
-     "questions": 1,
+     "questions": 0,
      "outcome": {
       "missed": [],
       "false_alarms": [],
       "ifc_yes": 2,
-      "flags": 4
+      "flags": 5
      },
-     "final_stage": "not stated"
+     "final_stage": "new build"
     },
     {
      "key": "C/r1/36787.json",
@@ -458,6 +444,20 @@
       "flags": 6
      },
      "final_stage": "new build"
+    },
+    {
+     "key": "E/r1/36787.json",
+     "arm": "E",
+     "repeat": 1,
+     "persona": "unsure",
+     "questions": 1,
+     "outcome": {
+      "missed": [],
+      "false_alarms": [],
+      "ifc_yes": 2,
+      "flags": 4
+     },
+     "final_stage": "not stated"
     }
    ]
   }
@@ -478,7 +478,7 @@
  },
  "label": "smoke2",
  "site_set": "39102,39879,36787",
- "created": "2026-12-20T09:03:18.833Z",
+ "created": "2026-12-20T09:08:33.669Z",
  "model": "claude-haiku-5-5",
  "sim_model": "claude-haiku-5-5",
  "judge_model": "claude-haiku-5-5",
@@ -486,8 +486,8 @@
  "sites": 3,
  "repeats": 1,
  "usage_this_run": {
-  "requests": 85,
-  "input_tokens": 602310,
-  "output_tokens": 139355
+  "requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0
  }
 }

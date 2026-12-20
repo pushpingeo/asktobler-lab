@@ -148,6 +148,10 @@ const slim = (x) => JSON.parse(JSON.stringify(x, (k, v) => (k === "signature" ||
 async function runOne(s, arm, rep, persona) {
   const out = `${ROOT}/${arm}/r${rep}/${s.id}.json`;
   const old = readJson(out);
+  if (old && rescore && old.exchanges) { // the leak rule may have changed since the run: re-check and save
+    const leak = simulatorLeak(leakPhrase(s.name), old.exchanges);
+    if (JSON.stringify(leak) !== JSON.stringify(old.leak)) { old.leak = leak; writeFileSync(out, JSON.stringify(old)); }
+  }
   if (old && (rescore || !old.error)) return old; // resumable; failed runs are retried
   if (rescore) return null;
   const facts = convFacts.sites[s.id];

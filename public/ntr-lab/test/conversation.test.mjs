@@ -88,6 +88,7 @@ assert.ok(sent2[2].messages.at(-1).content[0].is_error);
 // Leak check on the person's replies.
 assert.ok(simulatorLeak("bujagali", [{ reply: "It's Bujagali." }]));
 assert.equal(simulatorLeak("bujagali", [{ reply: "It's a refinancing." }]), null);
+assert.equal(simulatorLeak("bujagali", [{ prompt: "The map shows Bujagali station. Yours?", reply: "Yes, Bujagali is ours." }]), null, "echoing the analyst isn't a leak");
 
 // Scoring: missed IFC calls come from flags; false alarms from the standards it applied.
 const rec = (arm, result, judge) => ({ arm, arm_label: arm, repeat: 1, site_id: site.id, result, facts, exchanges: [], judge });

@@ -85,11 +85,11 @@
     "questions_per_run": 0.67,
     "plans_per_run": 0,
     "covered": {
-     "stage": 0,
-     "size": 0,
+     "stage": 0.67,
+     "size": 0.33,
      "linear": 0
     },
-    "final_stage_right": 0.33,
+    "final_stage_right": 0.67,
     "final_stage_right_not_new": 0,
     "not_new_runs": 1,
     "final_linear": 0,
@@ -121,11 +121,11 @@
     "questions_per_run": 1.33,
     "plans_per_run": 0,
     "covered": {
-     "stage": 0.33,
-     "size": 0.33,
-     "linear": 0.33
+     "stage": 1,
+     "size": 1,
+     "linear": 1
     },
-    "final_stage_right": 0.33,
+    "final_stage_right": 0.67,
     "final_stage_right_not_new": 0,
     "not_new_runs": 1,
     "final_linear": 0,
@@ -157,9 +157,9 @@
     "questions_per_run": 0,
     "plans_per_run": 1,
     "covered": {
-     "stage": 0,
-     "size": 0,
-     "linear": 0
+     "stage": 0.67,
+     "size": 0.67,
+     "linear": 0.67
     },
     "final_stage_right": 0.67,
     "final_stage_right_not_new": 0,
@@ -195,11 +195,11 @@
    },
    "runs": [
     {
-     "key": "D/r1/39102.json",
-     "arm": "D",
+     "key": "A/r1/39102.json",
+     "arm": "A",
      "repeat": 1,
      "persona": "busy",
-     "questions": 1,
+     "questions": 0,
      "outcome": {
       "missed": [],
       "false_alarms": [
@@ -207,9 +207,9 @@
        "ps8"
       ],
       "ifc_yes": 1,
-      "flags": 9
+      "flags": 8
      },
-     "final_stage": "new build"
+     "final_stage": "expansion"
     },
     {
      "key": "B/r1/39102.json",
@@ -246,11 +246,11 @@
      "final_stage": "new build"
     },
     {
-     "key": "A/r1/39102.json",
-     "arm": "A",
+     "key": "D/r1/39102.json",
+     "arm": "D",
      "repeat": 1,
      "persona": "busy",
-     "questions": 0,
+     "questions": 1,
      "outcome": {
       "missed": [],
       "false_alarms": [
@@ -258,9 +258,9 @@
        "ps8"
       ],
       "ifc_yes": 1,
-      "flags": 8
+      "flags": 9
      },
-     "final_stage": "expansion"
+     "final_stage": "new build"
     },
     {
      "key": "E/r1/39102.json",
@@ -339,23 +339,6 @@
       "ifc_yes": 4,
       "flags": 7
      },
-     "final_stage": "greenfield assumption"
-    },
-    {
-     "key": "E/r1/39879.json",
-     "arm": "E",
-     "repeat": 1,
-     "persona": "expert",
-     "questions": 1,
-     "outcome": {
-      "missed": [
-       "ps7",
-       "ps8"
-      ],
-      "false_alarms": [],
-      "ifc_yes": 4,
-      "flags": 6
-     },
      "final_stage": "new build"
     },
     {
@@ -371,6 +354,23 @@
       "false_alarms": [],
       "ifc_yes": 4,
       "flags": 7
+     },
+     "final_stage": "new build"
+    },
+    {
+     "key": "E/r1/39879.json",
+     "arm": "E",
+     "repeat": 1,
+     "persona": "expert",
+     "questions": 1,
+     "outcome": {
+      "missed": [
+       "ps7",
+       "ps8"
+      ],
+      "false_alarms": [],
+      "ifc_yes": 4,
+      "flags": 6
      },
      "final_stage": "new build"
     }
@@ -419,20 +419,6 @@
      "final_stage": "not stated"
     },
     {
-     "key": "E/r1/36787.json",
-     "arm": "E",
-     "repeat": 1,
-     "persona": "unsure",
-     "questions": 1,
-     "outcome": {
-      "missed": [],
-      "false_alarms": [],
-      "ifc_yes": 2,
-      "flags": 5
-     },
-     "final_stage": "new build"
-    },
-    {
      "key": "C/r1/36787.json",
      "arm": "C",
      "repeat": 1,
@@ -458,7 +444,21 @@
       "ifc_yes": 2,
       "flags": 6
      },
-     "final_stage": "greenfield"
+     "final_stage": "new build"
+    },
+    {
+     "key": "E/r1/36787.json",
+     "arm": "E",
+     "repeat": 1,
+     "persona": "unsure",
+     "questions": 1,
+     "outcome": {
+      "missed": [],
+      "false_alarms": [],
+      "ifc_yes": 2,
+      "flags": 5
+     },
+     "final_stage": "new build"
     }
    ]
   }
@@ -479,7 +479,7 @@
  },
  "label": "smoke",
  "site_set": "39102,39879,36787",
- "created": "2026-12-20T08:58:39.516Z",
+ "created": "2026-12-20T09:08:33.517Z",
  "model": "claude-haiku-5-5",
  "sim_model": "claude-haiku-5-5",
  "judge_model": "claude-haiku-5-5",
@@ -487,8 +487,8 @@
  "sites": 3,
  "repeats": 1,
  "usage_this_run": {
-  "requests": 81,
-  "input_tokens": 577588,
-  "output_tokens": 137489
+  "requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0
  }
 }

@@ -185,10 +185,15 @@ export async function runConversation({ site, footprintKm, arm, persona, skillTe
 }
 
 // ---- Leak check -------------------------------------------------------------------
-// Did the simulated person's replies name the project? Same phrase rule as agent.js's web leak check.
+// Did the simulated person name the project before the analyst did? Same phrase rule as agent.js's web leak check.
+// Repeating a name the analyst read off the map isn't a leak (smoke 3: "the Mocuba plant you're describing").
 export function simulatorLeak(phrase, exchanges) {
   if (!phrase) return null;
   const norm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[-_]+/g, " ");
-  const hit = exchanges.find((x) => norm(x.reply).includes(phrase));
-  return hit ? { phrase, where: hit.reply } : null;
+  let analystSaid = false;
+  for (const x of exchanges) {
+    analystSaid ||= norm(x.prompt).includes(phrase);
+    if (!analystSaid && norm(x.reply).includes(phrase)) return { phrase, where: x.reply };
+  }
+  return null;
 }
