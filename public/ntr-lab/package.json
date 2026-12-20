@@ -8,6 +8,7 @@
   },
   "devDependencies": {
     "@turf/turf": "^7.2.0",
-    "osmtogeojson": "^3.0.0-beta.5"
+    "osmtogeojson": "^3.0.0-beta.5",
+    "playwright-core": "^1.63.0"
   }
 }

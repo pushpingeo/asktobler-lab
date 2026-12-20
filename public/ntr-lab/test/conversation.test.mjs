@@ -117,7 +117,8 @@ const server = createServer((req, resp) => {
     const b = JSON.parse(body);
     const last = b.messages.at(-1);
     let reply;
-    if (b.tool_choice) reply = { stop_reason: "tool_use", content: [{ type: "tool_use", id: "j", name: "record_labels", input: { items: [{ n: 1, facts: ["stage"], kind: "needed" }], final_stage: "refinancing", final_linear: true } }] };
+    if (b.tool_choice?.name === "record_labels") reply = { stop_reason: "tool_use", content: [{ type: "tool_use", id: "j", name: "record_labels", input: { items: [{ n: 1, facts: ["stage"], kind: "needed" }] } }] };
+    else if (b.tool_choice) { assert.ok(!JSON.stringify(b.messages).includes("Is this a new build?"), "the summary is read without the conversation"); reply = { stop_reason: "tool_use", content: [{ type: "tool_use", id: "k", name: "record_reading", input: { final_stage: "refinancing", mentions_linear: true } }] }; }
     else if (!b.tools) { simCalls++; reply = { stop_reason: "end_turn", content: simCalls === 1 ? [] : [{ type: "text", text: "It's a refinancing." }] }; assert.deepEqual(b.thinking, { type: "disabled" }); }
     else if (b.messages.length === 1 && b.tools.some((t) => t.name === "ask_user")) reply = { stop_reason: "tool_use", content: [ask("a1", "Is this a new build?")] };
     else reply = { stop_reason: "end_turn", content: [{ type: "text", text: 'Done.\n```json\n{"flags":[{"ps":"PS6"}],"ps5":false,"ps6":true,"ps7":false,"ps8":false,"category":"B"}\n```' }] };
@@ -142,6 +143,9 @@ try {
   const one = JSON.parse(readFileSync(`eval/conv-runs/${label}/D/r1/39102.json`));
   assert.equal(one.exchanges[0].reply, "It's a refinancing.");
   assert.equal(one.judge.final_stage, "refinancing");
+  assert.equal(one.judge.final_linear, true);
+  assert.equal(one.judge.items[0].kind, "needed");
+  assert.deepEqual(JSON.parse(readFileSync(`eval/conv-runs/${label}/A/r1/39102.json`)).judge.items, [], "no labelling call when nothing was asked");
   assert.ok(/Gap closed|arm/.test(log));
 } finally {
   server.close();

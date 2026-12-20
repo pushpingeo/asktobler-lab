@@ -66,9 +66,9 @@ export function conversationTools(arm) {
 
 // ---- The simulated person ---------------------------------------------------------
 const PERSONA_TEXT = {
-  busy: `You're busy. Reply in under 15 words. If the analyst asks you more than two questions in total, answer and add "Just run it, please." If shown a plan with assumptions, you skim it: you correct an assumption only if it gets wrong whether this is a new build, an expansion or a refinancing, or gets the size wrong by more than double. Anything else you let pass.`,
-  expert: `You're an experienced environmental consultant working for the developer. Answer precisely and fully, but only what's asked. If asked something the map or public data could answer, say so briefly and a little impatiently. If shown a plan, read it carefully and correct every assumption that's wrong.`,
-  unsure: `You're a junior analyst at the developer, new to this project. You know what it is and roughly how big. You're unsure of its stage: if asked, give the true answer as a guess ("I think it's ..., but I'd need to check"). You only mention linear parts if asked about them directly, and then hesitantly. If shown a plan, you correct only the size if it's clearly wrong, and otherwise say it looks fine.`,
+  busy: `You're busy. Reply in under 15 words. From the analyst's third question on, answer and add "Just run it, please." If shown a plan with assumptions, you skim it: you correct an assumption only if it gets wrong whether this is a new build, an expansion or a refinancing, or gets the size wrong by more than double. Anything else you let pass.`,
+  expert: `You're an experienced environmental consultant working for the developer. Answer precisely, but only what's asked, in a few sentences. If asked something the map or public data could answer, say so briefly and a little impatiently. If shown a plan, correct every assumption about your project's facts that's wrong, briefly. Don't comment on the analyst's method, radii or data.`,
+  unsure: `You're a junior analyst at the developer, new to this project. You know what it is and roughly how big. You're unsure of its stage: if asked, give the true answer as a guess ("I think it's ..., but I'd need to check"). Never mention linear parts (lines, roads, pipelines) unless the analyst asks about them by name or kind; then answer hesitantly. If shown a plan, you correct only the size if it's clearly wrong, and otherwise say it looks fine.`,
 };
 
 export function simulatorSystem({ site, facts, purpose, persona, opening }) {

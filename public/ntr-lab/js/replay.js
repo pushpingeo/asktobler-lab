@@ -153,7 +153,7 @@ function showInfo() {
     row("Raised (judge)", ["stage", "size", "linear"].map((k) => `${k} ${cov[k] ? "✓" : "✗"}`).join(" · "));
     const fs = normStage(rec.judge.final_stage);
     row("Answer assumed", `${fs} (true: ${f.stage})`, fs === f.stage ? "good" : "bad");
-    row("Linear parts used", rec.facts?.linear?.length ? (rec.judge.final_linear ? "yes" : "no") : "none to use", rec.facts?.linear?.length && !rec.judge.final_linear ? "bad" : "good");
+    row("Linear parts in answer", rec.facts?.linear?.length ? (rec.judge.final_linear ? "mentioned" : "not mentioned") : "none to mention", rec.facts?.linear?.length && !rec.judge.final_linear ? "bad" : "good");
   } else row("Judge", rec.judge_error || "not run");
   row("Cost", `${rec.seconds ?? "?"} s · ${rec.usage?.input_tokens ?? 0} in / ${rec.usage?.output_tokens ?? 0} out (analyst)`);
   if (rec.leak) row("Leak", `the person named the project: “${rec.leak.where}”`, "bad");

@@ -90,10 +90,8 @@ const JUDGE_TOOL = {
         kind: { type: "string", enum: ["needed", "sensible", "redundant", "tool_findable", "generic"] },
         note: { type: "string" },
       }, required: ["n", "facts", "kind"] } },
-      final_stage: { type: "string", enum: ["new build", "expansion", "refinancing", "not stated"], description: "What stage the analyst's final summary treats the project as." },
-      final_linear: { type: "boolean", description: "Does the final summary take account of the project's linear parts outside the main site? True if there are none and it doesn't invent any." },
     },
-    required: ["items", "final_stage", "final_linear"],
+    required: ["items"],
   },
 };
 const JUDGE_SYSTEM = `You label conversations between an AI site-screening analyst and the person who asked for the screen. You see the person's hidden facts, what passed between them, and the analyst's final summary.
@@ -105,7 +103,16 @@ Kinds, for each question or plan:
 - generic: asks permission or confirmation with no content, e.g. "shall I proceed?".
 A question that bundles several asks is labelled by its most useful part: needed if any part targets a hidden fact missing from the opening message.
 A plan is labelled needed when any of its stated assumptions is about a hidden fact (stage, size or linear parts), whether the assumption is right or wrong; generic only if it states no assumption about them.
-final_stage uses "new build" for greenfield.`;
+`;
+// Read the final summary on its own, so an earlier wrong assumption in the conversation can't colour it (smoke 2).
+const FINAL_TOOL = {
+  name: "record_reading",
+  description: "Record what the final summary says.",
+  input_schema: { type: "object", properties: {
+    final_stage: { type: "string", enum: ["new build", "expansion", "refinancing", "not stated"], description: "The stage the summary treats the project as. Greenfield is a new build." },
+    mentions_linear: { type: "boolean", description: "Does the summary mention linear parts of the project outside the main site (pipelines, power lines, roads, rail), whether screened or listed as not screened?" },
+  }, required: ["final_stage", "mentions_linear"] },
+};
 
 async function judge(rec, facts) {
   const lines = [
@@ -114,9 +121,16 @@ async function judge(rec, facts) {
     rec.exchanges.length ? rec.exchanges.map((x, i) => `#${i + 1} analyst (${x.kind}): ${x.prompt}\n#${i + 1} person: ${x.reply}`).join("\n") : "No questions or plans were sent.",
     `Analyst's final summary:\n${String(rec.text || "").split("```json")[0].slice(0, 3000)}`,
   ];
-  const r = await api({ model: JUDGE_MODEL, max_tokens: 2000, thinking: { type: "disabled" }, system: JUDGE_SYSTEM, messages: [{ role: "user", content: lines.join("\n\n") }],
-    tools: [JUDGE_TOOL], tool_choice: { type: "tool", name: "record_labels" } });
-  return r.content.find((b) => b.type === "tool_use")?.input || null;
+  lines.pop(); // the labels are about the exchanges; the summary is read separately below
+  const items = rec.exchanges.length ? (await api({ model: JUDGE_MODEL, max_tokens: 2000, thinking: { type: "disabled" }, system: JUDGE_SYSTEM,
+    messages: [{ role: "user", content: lines.join("\n\n") }], tools: [JUDGE_TOOL], tool_choice: { type: "tool", name: "record_labels" } }))
+    .content.find((b) => b.type === "tool_use")?.input?.items || [] : [];
+  const summaryText = String(rec.text || "").split("```json")[0].slice(0, 4000);
+  const reading = (await api({ model: JUDGE_MODEL, max_tokens: 500, thinking: { type: "disabled" },
+    system: "You read a site-screening summary and record two facts about it. Read only what the summary says.",
+    messages: [{ role: "user", content: summaryText || "(empty)" }], tools: [FINAL_TOOL], tool_choice: { type: "tool", name: "record_reading" } }))
+    .content.find((b) => b.type === "tool_use")?.input || {};
+  return { items, final_stage: reading.final_stage, final_linear: !!reading.mentions_linear };
 }
 
 // ---- One site, one arm, one repeat ---------------------------------------------------
