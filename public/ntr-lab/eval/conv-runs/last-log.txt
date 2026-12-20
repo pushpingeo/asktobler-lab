@@ -1,27 +1,27 @@
-Conversation eval smoke: skill 187b0a18122e, 3 sites, arms A,B,C,D,E, repeats 1
-D r1 39102 Bujagali 2 (Refi)       busy    q1 ✗✓✓✗ stage→new build
+Conversation eval smoke2: skill 187b0a18122e, 3 sites, arms A,B,C,D,E, repeats 1
+A r1 39102 Bujagali 2 (Refi)       busy    q0 ✗✓✓✗ stage→refinancing
+C r1 39102 Bujagali 2 (Refi)       busy    q1 ✗✓✓✓ stage→refinancing
 B r1 39102 Bujagali 2 (Refi)       busy    q0 ✗✓✓✗ stage→new build
-C r1 39102 Bujagali 2 (Refi)       busy    q1 ✗✓✓✗ stage→new build
-A r1 39102 Bujagali 2 (Refi)       busy    q0 ✗✓✓✗ stage→expansion
-A r1 39879 Riau IPP                expert  q0 ✓✓✗✗ stage→new build
-B r1 39879 Riau IPP                expert  q0 ✓✓✗✗ stage→expansion
+D r1 39102 Bujagali 2 (Refi)       busy    q1 ✗✓✓✗ stage→refinancing
 E r1 39102 Bujagali 2 (Refi)       busy    q1 ✗✓✓✗ stage→new build
-C r1 39879 Riau IPP                expert  q0 ✓✓✗✗ stage→greenfield assumption
-A r1 36787 Mocuba Solar            unsure  q0 ✓✓✓✗ stage→new build
+B r1 39879 Riau IPP                expert  q0 ✓✓✗✗ stage→new build
+A r1 39879 Riau IPP                expert  q0 ✓✓✗✓ stage→new build
+C r1 39879 Riau IPP                expert  q2 ✓✓✗✓ stage→new build
 E r1 39879 Riau IPP                expert  q1 ✓✓✗✗ stage→new build
 D r1 39879 Riau IPP                expert  q1 ✓✓✗✗ stage→new build
-B r1 36787 Mocuba Solar            unsure  q0 ✓✓✓✓ stage→not stated
-E r1 36787 Mocuba Solar            unsure  q1 ✓✓✓✓ stage→new build
+B r1 36787 Mocuba Solar            unsure  q0 ✓✓✓✓ stage→new build
+A r1 36787 Mocuba Solar            unsure  q0 ✓✓✓✓ stage→new build
+E r1 36787 Mocuba Solar            unsure  q1 ✓✓✓✓ stage→not stated
 C r1 36787 Mocuba Solar            unsure  q1 ✓✓✓✓ stage→new build
-D r1 36787 Mocuba Solar            unsure  q2 ✓✓✓✓ stage→greenfield
+D r1 36787 Mocuba Solar            unsure  q2 ✓✓✓✗ stage→new build
 
 arm  runs  missed  false-alarms  questions/run  covered(stage/size/linear)  final-stage-right  kinds(needed/sensible/redundant/tool/generic)
-A       3       0             3              0  0/0/0                       0.67               0/0/0/0/0
-B       3       2             2              0  0/0/0                       0                  0/0/0/0/0
-C       3       2             2           0.67  0/0/0                       0.33               2/0/0/0/0
-D       3       1             2           1.33  0.33/0.33/0.33              0.33               2/0/2/0/0
-E       3       2             2              0  0/0/0                       0.67               0/2/0/0/1
+A       3       1             2              0  0/0/0                       1                  0/0/0/0/0
+B       3       2             2              0  0/0/0                       0.67               0/0/0/0/0
+C       3       1             1           1.33  1/0.67/0.67                 1                  4/0/0/0/0
+D       3       1             3           1.33  1/1/1                       1                  4/0/0/0/0
+E       3       1             2              0  1/0.67/0.67                 0.33               1/2/0/0/0
 
-Gap closed, B to A (missed, false alarms): {"C":{"missed":0,"false_alarms":0},"D":{"missed":0.5,"false_alarms":0},"E":{"missed":0,"false_alarms":0}}
+Gap closed, B to A (missed, false alarms): {"C":{"missed":1,"false_alarms":null},"D":{"missed":1,"false_alarms":null},"E":{"missed":1,"false_alarms":null}}
 
-This run: 81 API requests, 577588 input / 137489 output tokens, about $0.13
+This run: 85 API requests, 602310 input / 139355 output tokens, about $0.13

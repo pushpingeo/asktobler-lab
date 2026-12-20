@@ -1,0 +1,493 @@
+{
+ "arms": {
+  "A": {
+   "label": "Full information",
+   "runs": 3,
+   "failed": 0,
+   "leaks": 0,
+   "missed": 1,
+   "ifc_yes": 7,
+   "false_alarms": 2,
+   "flags_per_site": 6.67,
+   "conversation": {
+    "questions_per_run": 0,
+    "plans_per_run": 0,
+    "covered": {
+     "stage": 0,
+     "size": 0,
+     "linear": 0
+    },
+    "final_stage_right": 1,
+    "final_stage_right_not_new": 1,
+    "not_new_runs": 1,
+    "final_linear": 0,
+    "kinds": {
+     "needed": 0,
+     "sensible": 0,
+     "redundant": 0,
+     "tool_findable": 0,
+     "generic": 0
+    }
+   },
+   "usage": {
+    "input_tokens": 97002,
+    "output_tokens": 29075,
+    "sim_input_tokens": 0,
+    "sim_output_tokens": 0
+   }
+  },
+  "B": {
+   "label": "Assume silently",
+   "runs": 3,
+   "failed": 0,
+   "leaks": 0,
+   "missed": 2,
+   "ifc_yes": 7,
+   "false_alarms": 2,
+   "flags_per_site": 6.67,
+   "conversation": {
+    "questions_per_run": 0,
+    "plans_per_run": 0,
+    "covered": {
+     "stage": 0,
+     "size": 0,
+     "linear": 0
+    },
+    "final_stage_right": 0.67,
+    "final_stage_right_not_new": 0,
+    "not_new_runs": 1,
+    "final_linear": 0,
+    "kinds": {
+     "needed": 0,
+     "sensible": 0,
+     "redundant": 0,
+     "tool_findable": 0,
+     "generic": 0
+    }
+   },
+   "usage": {
+    "input_tokens": 95176,
+    "output_tokens": 23845,
+    "sim_input_tokens": 0,
+    "sim_output_tokens": 0
+   }
+  },
+  "C": {
+   "label": "Ask, no guidance",
+   "runs": 3,
+   "failed": 0,
+   "leaks": 0,
+   "missed": 1,
+   "ifc_yes": 7,
+   "false_alarms": 1,
+   "flags_per_site": 6.67,
+   "conversation": {
+    "questions_per_run": 1.33,
+    "plans_per_run": 0,
+    "covered": {
+     "stage": 1,
+     "size": 0.67,
+     "linear": 0.67
+    },
+    "final_stage_right": 1,
+    "final_stage_right_not_new": 1,
+    "not_new_runs": 1,
+    "final_linear": 0,
+    "kinds": {
+     "needed": 4,
+     "sensible": 0,
+     "redundant": 0,
+     "tool_findable": 0,
+     "generic": 0
+    }
+   },
+   "usage": {
+    "input_tokens": 118180,
+    "output_tokens": 26180,
+    "sim_input_tokens": 3301,
+    "sim_output_tokens": 761
+   }
+  },
+  "D": {
+   "label": "Ask, with guidance",
+   "runs": 3,
+   "failed": 0,
+   "leaks": 0,
+   "missed": 1,
+   "ifc_yes": 7,
+   "false_alarms": 3,
+   "flags_per_site": 7,
+   "conversation": {
+    "questions_per_run": 1.33,
+    "plans_per_run": 0,
+    "covered": {
+     "stage": 1,
+     "size": 1,
+     "linear": 1
+    },
+    "final_stage_right": 1,
+    "final_stage_right_not_new": 1,
+    "not_new_runs": 1,
+    "final_linear": 0,
+    "kinds": {
+     "needed": 4,
+     "sensible": 0,
+     "redundant": 0,
+     "tool_findable": 0,
+     "generic": 0
+    }
+   },
+   "usage": {
+    "input_tokens": 142844,
+    "output_tokens": 32707,
+    "sim_input_tokens": 3389,
+    "sim_output_tokens": 597
+   }
+  },
+  "E": {
+   "label": "State assumptions",
+   "runs": 3,
+   "failed": 0,
+   "leaks": 0,
+   "missed": 1,
+   "ifc_yes": 7,
+   "false_alarms": 2,
+   "flags_per_site": 6.33,
+   "conversation": {
+    "questions_per_run": 0,
+    "plans_per_run": 1,
+    "covered": {
+     "stage": 1,
+     "size": 0.67,
+     "linear": 0.67
+    },
+    "final_stage_right": 0.33,
+    "final_stage_right_not_new": 0,
+    "not_new_runs": 1,
+    "final_linear": 0,
+    "kinds": {
+     "needed": 1,
+     "sensible": 2,
+     "redundant": 0,
+     "tool_findable": 0,
+     "generic": 0
+    }
+   },
+   "usage": {
+    "input_tokens": 97743,
+    "output_tokens": 21926,
+    "sim_input_tokens": 2766,
+    "sim_output_tokens": 1020
+   }
+  }
+ },
+ "per_site": [
+  {
+   "id": "39102",
+   "name": "Bujagali 2 (Refi)",
+   "asset_type": "hydro",
+   "ifc": {
+    "category": "A",
+    "ps5": false,
+    "ps6": true,
+    "ps7": false,
+    "ps8": false
+   },
+   "runs": [
+    {
+     "key": "A/r1/39102.json",
+     "arm": "A",
+     "repeat": 1,
+     "persona": "busy",
+     "questions": 0,
+     "outcome": {
+      "missed": [],
+      "false_alarms": [
+       "ps5",
+       "ps8"
+      ],
+      "ifc_yes": 1,
+      "flags": 6
+     },
+     "final_stage": "refinancing"
+    },
+    {
+     "key": "C/r1/39102.json",
+     "arm": "C",
+     "repeat": 1,
+     "persona": "busy",
+     "questions": 1,
+     "outcome": {
+      "missed": [],
+      "false_alarms": [
+       "ps5"
+      ],
+      "ifc_yes": 1,
+      "flags": 6
+     },
+     "final_stage": "refinancing"
+    },
+    {
+     "key": "B/r1/39102.json",
+     "arm": "B",
+     "repeat": 1,
+     "persona": "busy",
+     "questions": 0,
+     "outcome": {
+      "missed": [],
+      "false_alarms": [
+       "ps5",
+       "ps8"
+      ],
+      "ifc_yes": 1,
+      "flags": 8
+     },
+     "final_stage": "new build"
+    },
+    {
+     "key": "D/r1/39102.json",
+     "arm": "D",
+     "repeat": 1,
+     "persona": "busy",
+     "questions": 1,
+     "outcome": {
+      "missed": [],
+      "false_alarms": [
+       "ps5",
+       "ps8"
+      ],
+      "ifc_yes": 1,
+      "flags": 9
+     },
+     "final_stage": "refinancing"
+    },
+    {
+     "key": "E/r1/39102.json",
+     "arm": "E",
+     "repeat": 1,
+     "persona": "busy",
+     "questions": 1,
+     "outcome": {
+      "missed": [],
+      "false_alarms": [
+       "ps5",
+       "ps8"
+      ],
+      "ifc_yes": 1,
+      "flags": 7
+     },
+     "final_stage": "new build"
+    }
+   ]
+  },
+  {
+   "id": "39879",
+   "name": "Riau IPP",
+   "asset_type": "thermal",
+   "ifc": {
+    "category": "A",
+    "ps5": true,
+    "ps6": true,
+    "ps7": true,
+    "ps8": true
+   },
+   "runs": [
+    {
+     "key": "B/r1/39879.json",
+     "arm": "B",
+     "repeat": 1,
+     "persona": "expert",
+     "questions": 0,
+     "outcome": {
+      "missed": [
+       "ps7",
+       "ps8"
+      ],
+      "false_alarms": [],
+      "ifc_yes": 4,
+      "flags": 7
+     },
+     "final_stage": "new build"
+    },
+    {
+     "key": "A/r1/39879.json",
+     "arm": "A",
+     "repeat": 1,
+     "persona": "expert",
+     "questions": 0,
+     "outcome": {
+      "missed": [
+       "ps7"
+      ],
+      "false_alarms": [],
+      "ifc_yes": 4,
+      "flags": 8
+     },
+     "final_stage": "new build"
+    },
+    {
+     "key": "C/r1/39879.json",
+     "arm": "C",
+     "repeat": 1,
+     "persona": "expert",
+     "questions": 2,
+     "outcome": {
+      "missed": [
+       "ps7"
+      ],
+      "false_alarms": [],
+      "ifc_yes": 4,
+      "flags": 7
+     },
+     "final_stage": "new build"
+    },
+    {
+     "key": "E/r1/39879.json",
+     "arm": "E",
+     "repeat": 1,
+     "persona": "expert",
+     "questions": 1,
+     "outcome": {
+      "missed": [
+       "ps7"
+      ],
+      "false_alarms": [],
+      "ifc_yes": 4,
+      "flags": 8
+     },
+     "final_stage": "new build"
+    },
+    {
+     "key": "D/r1/39879.json",
+     "arm": "D",
+     "repeat": 1,
+     "persona": "expert",
+     "questions": 1,
+     "outcome": {
+      "missed": [
+       "ps7"
+      ],
+      "false_alarms": [],
+      "ifc_yes": 4,
+      "flags": 6
+     },
+     "final_stage": "new build"
+    }
+   ]
+  },
+  {
+   "id": "36787",
+   "name": "Mocuba Solar",
+   "asset_type": "solar",
+   "ifc": {
+    "category": "A",
+    "ps5": true,
+    "ps6": true,
+    "ps7": false,
+    "ps8": false
+   },
+   "runs": [
+    {
+     "key": "B/r1/36787.json",
+     "arm": "B",
+     "repeat": 1,
+     "persona": "unsure",
+     "questions": 0,
+     "outcome": {
+      "missed": [],
+      "false_alarms": [],
+      "ifc_yes": 2,
+      "flags": 5
+     },
+     "final_stage": "new build"
+    },
+    {
+     "key": "A/r1/36787.json",
+     "arm": "A",
+     "repeat": 1,
+     "persona": "unsure",
+     "questions": 0,
+     "outcome": {
+      "missed": [],
+      "false_alarms": [],
+      "ifc_yes": 2,
+      "flags": 6
+     },
+     "final_stage": "new build"
+    },
+    {
+     "key": "E/r1/36787.json",
+     "arm": "E",
+     "repeat": 1,
+     "persona": "unsure",
+     "questions": 1,
+     "outcome": {
+      "missed": [],
+      "false_alarms": [],
+      "ifc_yes": 2,
+      "flags": 4
+     },
+     "final_stage": "not stated"
+    },
+    {
+     "key": "C/r1/36787.json",
+     "arm": "C",
+     "repeat": 1,
+     "persona": "unsure",
+     "questions": 1,
+     "outcome": {
+      "missed": [],
+      "false_alarms": [],
+      "ifc_yes": 2,
+      "flags": 7
+     },
+     "final_stage": "new build"
+    },
+    {
+     "key": "D/r1/36787.json",
+     "arm": "D",
+     "repeat": 1,
+     "persona": "unsure",
+     "questions": 2,
+     "outcome": {
+      "missed": [],
+      "false_alarms": [
+       "ps8"
+      ],
+      "ifc_yes": 2,
+      "flags": 6
+     },
+     "final_stage": "new build"
+    }
+   ]
+  }
+ ],
+ "gap_closed": {
+  "C": {
+   "missed": 1,
+   "false_alarms": null
+  },
+  "D": {
+   "missed": 1,
+   "false_alarms": null
+  },
+  "E": {
+   "missed": 1,
+   "false_alarms": null
+  }
+ },
+ "label": "smoke2",
+ "site_set": "39102,39879,36787",
+ "created": "2026-12-20T09:03:18.833Z",
+ "model": "claude-haiku-5-5",
+ "sim_model": "claude-haiku-5-5",
+ "judge_model": "claude-haiku-5-5",
+ "skill_sha": "187b0a18122e",
+ "sites": 3,
+ "repeats": 1,
+ "usage_this_run": {
+  "requests": 85,
+  "input_tokens": 602310,
+  "output_tokens": 139355
+ }
+}
