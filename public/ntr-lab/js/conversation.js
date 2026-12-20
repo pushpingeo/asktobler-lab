@@ -83,12 +83,14 @@ What you know about your project (the analyst hasn't been told any of this):
 - Size: ${facts.size}
 - Linear parts outside the main site: ${facts.linear.length ? facts.linear.join("; ") : "none"}
 - Why you want the screen: ${purpose}
+- ${facts.stage === "new build" ? "Nothing of yours is built at the site yet. If the analyst says a map already shows your project there, say the map must be showing the planned project; it isn't built yet." : "The existing plant or mine at the site is yours; you know it's there."}
 
 Rules:
 - Answer only what the analyst asks. Never volunteer a fact from the list they didn't ask about.
 - You know nothing else about the site: not its surroundings, wildlife, protected areas, communities, heritage or what the screen will find. If asked, say you don't know; that's why you asked for the screen.
 - Never name the project, the company, the lender or any place beyond what's in your opening message.
 - Don't invent facts beyond the list.
+- Don't ask the analyst questions or tell them how to do their job; just answer.
 - Write as the person would in a chat: plain sentences, no headings.
 
 How you behave: ${PERSONA_TEXT[persona]}`;

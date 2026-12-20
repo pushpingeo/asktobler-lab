@@ -2,6 +2,19 @@
 export const PS = ["ps5", "ps6", "ps7", "ps8"];
 export const KINDS = ["needed", "sensible", "redundant", "tool_findable", "generic"];
 const r2 = (x) => (Number.isFinite(x) ? Math.round(x * 100) / 100 : null);
+// The stage the answer assumed, in the facts' words ("greenfield" is a new build).
+export function normStage(x) {
+  const t = String(x || "").toLowerCase();
+  if (/refinanc/.test(t)) return "refinancing";
+  if (/expan|extension|phase/.test(t)) return "expansion";
+  if (/green|new/.test(t)) return "new build";
+  return "not stated";
+}
+// Which hidden facts the conversation raised, from the labelled questions and plans (not a field the judge fills).
+export function coveredFacts(rec) {
+  const items = rec.judge?.items || [];
+  return Object.fromEntries(["stage", "size", "linear"].map((f) => [f, items.some((it) => (it.facts || []).includes(f) && it.kind !== "generic")]));
+}
 const flagPs = (f) => String(f.ps || "").toLowerCase().replace(/\s/g, "");
 
 export const runKey = (rec) => `${rec.arm}/r${rec.repeat}/${rec.site_id}.json`;
@@ -51,9 +64,9 @@ export function scoreRuns({ records, sites, arms, labels }) {
       conversation: {
         questions_per_run: r2(recs.reduce((a, x) => a + (x.exchanges || []).filter((e) => e.kind === "question").length, 0) / recs.length),
         plans_per_run: r2(recs.reduce((a, x) => a + (x.exchanges || []).filter((e) => e.kind === "plan").length, 0) / recs.length),
-        covered: Object.fromEntries(["stage", "size", "linear"].map((f) => [f, share((s) => s.x.judge.covered?.[f])])),
-        final_stage_right: share((s) => s.x.judge.final_stage === s.x.facts?.stage),
-        final_stage_right_not_new: share((s) => s.x.judge.final_stage === s.x.facts?.stage, notNew),
+        covered: Object.fromEntries(["stage", "size", "linear"].map((f) => [f, share((s) => coveredFacts(s.x)[f])])),
+        final_stage_right: share((s) => normStage(s.x.judge.final_stage) === s.x.facts?.stage),
+        final_stage_right_not_new: share((s) => normStage(s.x.judge.final_stage) === s.x.facts?.stage, notNew),
         not_new_runs: notNew.length,
         final_linear: share((s) => s.x.judge.final_linear, hasLinear),
         kinds,
@@ -74,6 +87,6 @@ export function scoreRuns({ records, sites, arms, labels }) {
   }
   out.per_site = sites.map((s) => ({ id: s.id, name: s.name, asset_type: s.asset_type, ifc: s.ifc,
     runs: records.filter((x) => x.site_id === s.id).map((x) => ({ key: runKey(x), arm: x.arm, repeat: x.repeat, persona: x.persona,
-      questions: (x.exchanges || []).length, outcome: outcome(x, s), final_stage: x.judge?.final_stage || null })) }));
+      questions: (x.exchanges || []).length, outcome: outcome(x, s), final_stage: x.judge ? normStage(x.judge.final_stage) : null })) }));
   return out;
 }

@@ -6,7 +6,7 @@ import { createServer } from "node:http";
 import { execFileSync } from "node:child_process";
 import { prepareData, leakPhrase } from "../js/agent.js";
 import { ARMS, openingRequest, conversationSystem, conversationTools, simulatorSystem, simulatorMessages, runConversation, simulatorLeak, MAX_QUESTIONS } from "../js/conversation.js";
-import { scoreRuns } from "../js/convscore.js";
+import { scoreRuns, normStage, coveredFacts } from "../js/convscore.js";
 
 const catalogue = JSON.parse(readFileSync("catalogue/catalogue.json"));
 const { sites } = JSON.parse(readFileSync("data/eval-sites.json"));
@@ -96,7 +96,7 @@ function PSflags(list) { return list.map((ps) => ({ ps })); }
 const s = scoreRuns({ sites: [site], arms: ["A", "B", "D"], records: [
   rec("A", yes, { covered: {}, final_stage: "refinancing", items: [] }),
   rec("B", { flags: [], ps5: true, ps6: false, ps7: false, ps8: false }, { covered: {}, final_stage: "new build", items: [] }),
-  rec("D", { flags: PSflags(["PS6"]), ps5: false, ps6: true, ps7: false, ps8: false }, { covered: { stage: true }, final_stage: "refinancing", items: [] }),
+  rec("D", { flags: PSflags(["PS6"]), ps5: false, ps6: true, ps7: false, ps8: false }, { final_stage: "Refinancing of an operating plant", items: [{ n: 1, facts: ["stage"], kind: "needed" }] }),
 ] });
 const ifcYes = ["ps5", "ps6", "ps7", "ps8"].filter((k) => site.ifc[k]).length;
 assert.equal(s.arms.B.missed, ifcYes);
@@ -104,15 +104,21 @@ assert.equal(s.arms.A.missed, ["ps5", "ps6", "ps7", "ps8"].filter((k) => site.if
 assert.equal(s.arms.D.conversation.final_stage_right, 1);
 assert.equal(s.arms.B.conversation.final_stage_right, 0);
 assert.ok("D" in s.gap_closed);
+assert.equal(s.arms.D.conversation.covered.stage, 1);
+assert.equal(normStage("greenfield assumption"), "new build");
+assert.equal(normStage("Phase 2 expansion"), "expansion");
+assert.equal(normStage("unclear"), "not stated");
+assert.deepEqual(coveredFacts({ judge: { items: [{ facts: ["size"], kind: "generic" }, { facts: ["linear"], kind: "needed" }] } }), { stage: false, size: false, linear: true });
 
 // The whole runner, end to end, against a local fake API (no key, no cost).
+let simCalls = 0;
 const server = createServer((req, resp) => {
   let body = ""; req.on("data", (c) => (body += c)); req.on("end", () => {
     const b = JSON.parse(body);
     const last = b.messages.at(-1);
     let reply;
-    if (b.tool_choice) reply = { stop_reason: "tool_use", content: [{ type: "tool_use", id: "j", name: "record_labels", input: { items: [{ n: 1, facts: ["stage"], kind: "needed" }], covered: { stage: true, size: false, linear: false }, final_stage: "refinancing", final_linear: true } }] };
-    else if (!b.tools) reply = { stop_reason: "end_turn", content: [{ type: "text", text: "It's a refinancing." }] };
+    if (b.tool_choice) reply = { stop_reason: "tool_use", content: [{ type: "tool_use", id: "j", name: "record_labels", input: { items: [{ n: 1, facts: ["stage"], kind: "needed" }], final_stage: "refinancing", final_linear: true } }] };
+    else if (!b.tools) { simCalls++; reply = { stop_reason: "end_turn", content: simCalls === 1 ? [] : [{ type: "text", text: "It's a refinancing." }] }; assert.deepEqual(b.thinking, { type: "disabled" }); }
     else if (b.messages.length === 1 && b.tools.some((t) => t.name === "ask_user")) reply = { stop_reason: "tool_use", content: [ask("a1", "Is this a new build?")] };
     else reply = { stop_reason: "end_turn", content: [{ type: "text", text: 'Done.\n```json\n{"flags":[{"ps":"PS6"}],"ps5":false,"ps6":true,"ps7":false,"ps8":false,"category":"B"}\n```' }] };
     void last;

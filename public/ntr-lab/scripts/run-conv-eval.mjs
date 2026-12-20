@@ -64,9 +64,16 @@ async function api(body) {
 }
 const callClaude = ({ system, messages, tools }) => api({ model: MODEL, max_tokens: MAX_TOKENS, system, messages, tools });
 // The simulated person: short replies, no tools.
+// Thinking off: Haiku otherwise thinks first, and on a short cap the thinking can use it all and leave no reply
+// (the first smoke run, 20 Dec). A reply with no text is asked once more, then fails the run rather than reading as silence.
 const callSim = async ({ system, messages }) => {
-  const r = await api({ model: SIM_MODEL, max_tokens: 400, system, messages });
-  return { text: r.content.filter((b) => b.type === "text").map((b) => b.text).join("\n"), usage: r.usage };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const r = await api({ model: SIM_MODEL, max_tokens: 1000, thinking: { type: "disabled" }, system, messages });
+    const text = r.content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+    if (r.stop_reason === "max_tokens") console.log("  the simulated person's reply hit its length limit");
+    if (text) return { text, usage: r.usage };
+  }
+  throw new Error("The simulated person gave no reply twice.");
 };
 
 // ---- The judge: labels each question and plan, and reads which stage the answer assumed -----------
@@ -79,16 +86,14 @@ const JUDGE_TOOL = {
     properties: {
       items: { type: "array", description: "One per question or plan the analyst sent the person, in order.", items: { type: "object", properties: {
         n: { type: "integer" },
-        facts: { type: "array", items: { type: "string", enum: ["stage", "size", "linear", "purpose", "other"] }, description: "Which hidden facts it targets, if any." },
+        facts: { type: "array", items: { type: "string", enum: ["stage", "size", "linear", "purpose", "other"] }, description: "Every hidden fact it raises: by asking about it, or, in a plan, by stating an assumption about it." },
         kind: { type: "string", enum: ["needed", "sensible", "redundant", "tool_findable", "generic"] },
         note: { type: "string" },
       }, required: ["n", "facts", "kind"] } },
-      covered: { type: "object", description: "Did the analyst raise each hidden fact with the person, by question or by a stated assumption?", properties: {
-        stage: { type: "boolean" }, size: { type: "boolean" }, linear: { type: "boolean" } }, required: ["stage", "size", "linear"] },
       final_stage: { type: "string", enum: ["new build", "expansion", "refinancing", "not stated"], description: "What stage the analyst's final summary treats the project as." },
       final_linear: { type: "boolean", description: "Does the final summary take account of the project's linear parts outside the main site? True if there are none and it doesn't invent any." },
     },
-    required: ["items", "covered", "final_stage", "final_linear"],
+    required: ["items", "final_stage", "final_linear"],
   },
 };
 const JUDGE_SYSTEM = `You label conversations between an AI site-screening analyst and the person who asked for the screen. You see the person's hidden facts, what passed between them, and the analyst's final summary.
@@ -98,7 +103,9 @@ Kinds, for each question or plan:
 - redundant: asks for something already in the opening message or already answered.
 - tool_findable: asks about the site's surroundings (protected areas, villages, rivers), which the analyst's map tools can find.
 - generic: asks permission or confirmation with no content, e.g. "shall I proceed?".
-A plan that states assumptions counts as covering a fact when one of its assumptions is about that fact.`;
+A question that bundles several asks is labelled by its most useful part: needed if any part targets a hidden fact missing from the opening message.
+A plan is labelled needed when any of its stated assumptions is about a hidden fact (stage, size or linear parts), whether the assumption is right or wrong; generic only if it states no assumption about them.
+final_stage uses "new build" for greenfield.`;
 
 async function judge(rec, facts) {
   const lines = [
@@ -107,7 +114,7 @@ async function judge(rec, facts) {
     rec.exchanges.length ? rec.exchanges.map((x, i) => `#${i + 1} analyst (${x.kind}): ${x.prompt}\n#${i + 1} person: ${x.reply}`).join("\n") : "No questions or plans were sent.",
     `Analyst's final summary:\n${String(rec.text || "").split("```json")[0].slice(0, 3000)}`,
   ];
-  const r = await api({ model: JUDGE_MODEL, max_tokens: 1500, system: JUDGE_SYSTEM, messages: [{ role: "user", content: lines.join("\n\n") }],
+  const r = await api({ model: JUDGE_MODEL, max_tokens: 2000, thinking: { type: "disabled" }, system: JUDGE_SYSTEM, messages: [{ role: "user", content: lines.join("\n\n") }],
     tools: [JUDGE_TOOL], tool_choice: { type: "tool", name: "record_labels" } });
   return r.content.find((b) => b.type === "tool_use")?.input || null;
 }
