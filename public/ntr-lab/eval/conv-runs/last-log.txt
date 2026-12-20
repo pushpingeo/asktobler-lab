@@ -1,0 +1,27 @@
+Conversation eval smoke: skill 187b0a18122e, 3 sites, arms A,B,C,D,E, repeats 1
+D r1 39102 Bujagali 2 (Refi)       busy    q1 ✗✓✓✗ stage→new build
+B r1 39102 Bujagali 2 (Refi)       busy    q0 ✗✓✓✗ stage→new build
+C r1 39102 Bujagali 2 (Refi)       busy    q1 ✗✓✓✗ stage→new build
+A r1 39102 Bujagali 2 (Refi)       busy    q0 ✗✓✓✗ stage→expansion
+A r1 39879 Riau IPP                expert  q0 ✓✓✗✗ stage→new build
+B r1 39879 Riau IPP                expert  q0 ✓✓✗✗ stage→expansion
+E r1 39102 Bujagali 2 (Refi)       busy    q1 ✗✓✓✗ stage→new build
+C r1 39879 Riau IPP                expert  q0 ✓✓✗✗ stage→greenfield assumption
+A r1 36787 Mocuba Solar            unsure  q0 ✓✓✓✗ stage→new build
+E r1 39879 Riau IPP                expert  q1 ✓✓✗✗ stage→new build
+D r1 39879 Riau IPP                expert  q1 ✓✓✗✗ stage→new build
+B r1 36787 Mocuba Solar            unsure  q0 ✓✓✓✓ stage→not stated
+E r1 36787 Mocuba Solar            unsure  q1 ✓✓✓✓ stage→new build
+C r1 36787 Mocuba Solar            unsure  q1 ✓✓✓✓ stage→new build
+D r1 36787 Mocuba Solar            unsure  q2 ✓✓✓✓ stage→greenfield
+
+arm  runs  missed  false-alarms  questions/run  covered(stage/size/linear)  final-stage-right  kinds(needed/sensible/redundant/tool/generic)
+A       3       0             3              0  0/0/0                       0.67               0/0/0/0/0
+B       3       2             2              0  0/0/0                       0                  0/0/0/0/0
+C       3       2             2           0.67  0/0/0                       0.33               2/0/0/0/0
+D       3       1             2           1.33  0.33/0.33/0.33              0.33               2/0/2/0/0
+E       3       2             2              0  0/0/0                       0.67               0/2/0/0/1
+
+Gap closed, B to A (missed, false alarms): {"C":{"missed":0,"false_alarms":0},"D":{"missed":0.5,"false_alarms":0},"E":{"missed":0,"false_alarms":0}}
+
+This run: 81 API requests, 577588 input / 137489 output tokens, about $0.13

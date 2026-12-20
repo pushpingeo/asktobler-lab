@@ -1,0 +1,32 @@
+{
+ "runs": [
+  {
+   "label": "smoke",
+   "created": "2026-12-20T08:58:39.516Z",
+   "arms": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "files": [
+    "A/r1/36787.json",
+    "A/r1/39102.json",
+    "A/r1/39879.json",
+    "B/r1/36787.json",
+    "B/r1/39102.json",
+    "B/r1/39879.json",
+    "C/r1/36787.json",
+    "C/r1/39102.json",
+    "C/r1/39879.json",
+    "D/r1/36787.json",
+    "D/r1/39102.json",
+    "D/r1/39879.json",
+    "E/r1/36787.json",
+    "E/r1/39102.json",
+    "E/r1/39879.json"
+   ]
+  }
+ ]
+}
