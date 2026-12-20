@@ -479,7 +479,7 @@
  },
  "label": "smoke3",
  "site_set": "39102,39879,36787",
- "created": "2026-12-20T09:08:33.819Z",
+ "created": "2026-12-20T09:17:22.086Z",
  "model": "claude-haiku-5-5",
  "sim_model": "claude-haiku-5-5",
  "judge_model": "claude-haiku-5-5",
